@@ -66,8 +66,13 @@ export class HomePage implements OnInit {
       replaceUrl: true
     });
   }
-carrito(){
+  carrito(){
         this.router.navigateByUrl('/carrito', {
+      replaceUrl: true
+    });
+  }
+  mispedidos(){
+        this.router.navigateByUrl('/mis-pedidos', {
       replaceUrl: true
     });
   }

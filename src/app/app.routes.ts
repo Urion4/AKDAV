@@ -50,4 +50,8 @@ export const routes: Routes = [
     path: 'editarp',
     loadComponent: () => import('./option/editarp/editarp.page').then( m => m.EditarpPage)
   },
+  {
+    path: 'entrega',
+    loadComponent: () => import('./option/entrega/entrega.page').then( m => m.EntregaPage)
+  },
 ];
