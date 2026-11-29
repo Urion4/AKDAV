@@ -1,0 +1,272 @@
+
+/* FONDO GENERAL */
+
+ion-content {
+  --background: #fff8e8;
+}
+
+ion-toolbar {
+  --background: #fff0d9;
+  --color: #38302c;
+}
+
+ion-title {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+ion-button ion-icon {
+  font-size: 23px;
+}
+
+.contenido-pedido {
+  max-width: 500px;
+  margin: auto;
+  padding-bottom: 25px;
+}
+
+/* ENCABEZADO */
+
+.etiqueta-superior {
+  background: #ffefd9;
+  color: #a83d49;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 10px 14px;
+  border-radius: 14px;
+  margin: 0 0 20px;
+}
+
+.hora {
+  color: #4b4540;
+  font-size: 14px;
+  margin: 15px 5px;
+}
+
+.titulo-principal {
+  color: #282321;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 25px 5px;
+}
+
+/* RESUMEN DEL PEDIDO */
+
+.tarjeta-resumen {
+  background: #ffffff;
+  border-radius: 23px;
+  border: 1px solid #eee5dc;
+  box-shadow: none;
+  margin: 0 0 25px;
+
+  ion-card-content {
+    padding: 20px;
+  }
+}
+
+.folio {
+  color: #a83243;
+  font-size: 29px;
+  font-weight: 900;
+  margin: 0 0 20px;
+}
+
+.resumen-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+
+  span {
+    color: #6f6963;
+    font-size: 14px;
+  }
+
+  strong {
+    color: #6f6963;
+    font-size: 15px;
+  }
+}
+
+.producto {
+  color: #655e57;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.destinatario {
+  color: #615850;
+  font-size: 13px;
+  margin-top: 25px;
+  line-height: 1.6;
+
+  strong {
+    color: #292421;
+  }
+}
+
+/* ENTREGA ESTIMADA */
+
+.entrega {
+  margin: 25px 15px;
+
+  span {
+    color: #77716a;
+    font-size: 13px;
+  }
+
+  h2 {
+    color: #302a27;
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 8px;
+  }
+}
+
+/* SEGUIMIENTO */
+
+.seguimiento {
+  margin: 25px 10px;
+}
+
+.paso {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  min-height: 73px;
+  position: relative;
+}
+
+.icono-paso {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e9f1e6;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 21px;
+    color: #376b50;
+  }
+}
+
+.informacion-paso {
+  padding-top: 2px;
+
+  strong {
+    color: #38312c;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  p {
+    color: #77716a;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 5px 0 0;
+  }
+}
+
+/* PASO ACTUAL */
+
+.paso.actual {
+  background: #f8e8e8;
+  border-radius: 18px;
+  padding: 12px;
+  margin: 0 0 15px;
+
+  .icono-paso {
+    background: #f7e0e0;
+
+    ion-icon {
+      color: #a83243;
+    }
+  }
+}
+
+/* PASO PENDIENTE */
+
+.paso.pendiente {
+  opacity: 0.7;
+
+  .icono-paso {
+    background: #f0eee9;
+
+    ion-icon {
+      color: #77716a;
+    }
+  }
+}
+
+/* EFECTIVO PENDIENTE */
+
+.aviso-efectivo {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  background: #ffefd6;
+  border-radius: 18px;
+  padding: 16px;
+  margin: 20px 0;
+
+  ion-icon {
+    color: #a85b55;
+    font-size: 20px;
+    min-width: 20px;
+  }
+
+  p {
+    color: #594d43;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  strong {
+    color: #a83243;
+  }
+}
+
+/* BOTÓN */
+
+.boton-pedidos {
+  --border-color: #e83c4b;
+  --color: #a83243;
+  --border-radius: 35px;
+
+  height: 55px;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 20px 5px;
+}
+
+/* NOTA FINAL */
+
+.nota-final {
+  color: #82796f;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+  margin: 20px 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 380px) {
+  .titulo-principal {
+    font-size: 24px;
+  }
+
+  .folio {
+    font-size: 26px;
+  }
+
+  .entrega h2 {
+    font-size: 25px;
+  }
+}

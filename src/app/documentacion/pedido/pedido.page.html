@@ -1,13 +1,147 @@
-<ion-header [translucent]="true">
+
+<ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>pedido</ion-title>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" aria-label="Regresar">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Seguir mi pedido</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" aria-label="Carrito">
+        <ion-icon name="cart-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">pedido</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+
+  <div class="contenido-pedido">
+
+    <p class="etiqueta-superior">ENTREGA / EN CAMINO</p>
+
+    <p class="hora">10:40</p>
+
+    <h1 class="titulo-principal">¡Ya va a tu salón!</h1>
+
+    <!-- INFORMACIÓN DEL PEDIDO -->
+    <ion-card class="tarjeta-resumen">
+      <ion-card-content>
+
+        <h2 class="folio">{{ pedido.folio }}</h2>
+
+        <div class="resumen-total">
+          <span>{{ pedido.items.length }} productos · Total</span>
+          <strong>{{ total | currency:'MXN':'symbol-narrow':'1.2-2':'en-US' }}</strong>
+        </div>
+
+        <div *ngFor="let item of pedido.items" class="producto">
+          {{ item.cantidad }} {{ item.nombre }} ${{ item.precio }}.00
+        </div>
+
+        <p class="destinatario">
+          <strong>{{ pedido.cliente }}</strong> ·
+          {{ pedido.ubicacion }}
+        </p>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- ENTREGA ESTIMADA -->
+    <div class="entrega">
+      <span>ENTREGA ESTIMADA</span>
+      <h2>{{ pedido.horaInicio }}–{{ pedido.horaFin }}</h2>
+    </div>
+
+    <!-- SEGUIMIENTO -->
+    <div class="seguimiento">
+
+      <div class="paso completado">
+        <div class="icono-paso">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+        </div>
+        <div class="informacion-paso">
+          <strong>Recibido</strong>
+          <p>{{ pedido.recibido }} · Pedido aceptado por cocina</p>
+        </div>
+      </div>
+
+      <div class="paso completado">
+        <div class="icono-paso">
+          <ion-icon name="restaurant-outline"></ion-icon>
+        </div>
+        <div class="informacion-paso">
+          <strong>En preparación</strong>
+          <p>Preparación terminada</p>
+        </div>
+      </div>
+
+      <div class="paso completado">
+        <div class="icono-paso">
+          <ion-icon name="cube-outline"></ion-icon>
+        </div>
+        <div class="informacion-paso">
+          <strong>Listo</strong>
+          <p>Alimentos listos para salir</p>
+        </div>
+      </div>
+
+      <div class="paso actual">
+        <div class="icono-paso">
+          <ion-icon name="cube-outline"></ion-icon>
+        </div>
+        <div class="informacion-paso">
+          <strong>En camino · Ahora</strong>
+          <p>{{ pedido.horaSalida }} · Va a {{ pedido.ubicacion }}</p>
+        </div>
+      </div>
+
+      <div class="paso pendiente">
+        <div class="icono-paso">
+          <ion-icon name="flag-outline"></ion-icon>
+        </div>
+        <div class="informacion-paso">
+          <strong>Entregado</strong>
+          <p>Pendiente · Recibir alimentos y pedido</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- AVISO DE EFECTIVO -->
+    <div class="aviso-efectivo">
+
+      <ion-icon name="information-circle-outline"></ion-icon>
+
+      <p>
+        <strong>EFECTIVO PENDIENTE · {{ total | currency:'MXN':'symbol-narrow':'1.2-2':'en-US' }}</strong>.
+        Pagarás con
+        {{ pedido.efectivoPrevisto | currency:'MXN':'symbol-narrow':'1.2-2':'en-US' }};
+        cambio previsto
+        {{ cambio | currency:'MXN':'symbol-narrow':'1.2-2':'en-US' }}.
+        El personal aún no recibe el dinero.
+      </p>
+
+    </div>
+
+    <ion-button
+      expand="block"
+      shape="round"
+      fill="outline"
+      color="danger"
+      class="boton-pedidos"
+    >
+      Ver mis pedidos
+    </ion-button>
+
+    <p class="nota-final">
+      Ejemplo de seguimiento · No es información en vivo.
+      Muestra tu número al recibir.
+    </p>
+
+  </div>
+
 </ion-content>
