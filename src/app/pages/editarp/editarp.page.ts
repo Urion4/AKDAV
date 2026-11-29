@@ -1,6 +1,4 @@
 
-
-
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,21 +14,33 @@ import { addIcons } from 'ionicons';
 import {
   arrowBackOutline,
   cartOutline,
-  alertCircleOutline
+  alertCircleOutline,
+  restaurantOutline,
+  cubeOutline,
+  createOutline,
+  saveOutline,
+  closeOutline,
+  informationCircleOutline
 } from 'ionicons/icons';
 
 @Component({
   selector: 'app-editarp',
   templateUrl: './editarp.page.html',
   styleUrls: ['./editarp.page.scss'],
+
   standalone: true,
+
   imports: [
     CommonModule,
-    FormsModule,
-  
+    FormsModule
   ]
 })
+
 export class EditarpPage {
+
+  // =================================
+  // DATOS DEL PRODUCTO
+  // =================================
 
   nombre: string = 'Hamburguesa clásica';
 
@@ -45,88 +55,148 @@ export class EditarpPage {
 
   noDisponible: boolean = true;
 
+
   constructor(
     private router: Router,
     private toastController: ToastController
   ) {
+
     addIcons({
       arrowBackOutline,
       cartOutline,
-      alertCircleOutline
+      alertCircleOutline,
+      restaurantOutline,
+      cubeOutline,
+      createOutline,
+      saveOutline,
+      closeOutline,
+      informationCircleOutline
     });
+
   }
+
+
 
   formularioValido(): boolean {
 
     const nombreValido =
+      typeof this.nombre === 'string' &&
       this.nombre.trim().length > 0;
 
     const precioValido =
-      Number.isFinite(this.precio) &&
-      this.precio > 0;
-
-    const stockValido =
-      Number.isInteger(this.stock) &&
-      this.stock >= 0;
+      Number.isFinite(Number(this.precio)) &&
+      Number(this.precio) > 0;
 
     const categoriaValida =
+      typeof this.categoria === 'string' &&
       this.categoria.trim().length > 0;
+
+    const stockValido =
+      this.stock !== null &&
+      this.stock !== undefined &&
+      this.stock !== '' as any &&
+      Number.isFinite(Number(this.stock)) &&
+      Number.isInteger(Number(this.stock)) &&
+      Number(this.stock) >= 0;
 
     return (
       nombreValido &&
       precioValido &&
-      stockValido &&
-      categoriaValida
+      categoriaValida &&
+      stockValido
     );
+
   }
 
-  async guardar() {
+
+  
+  async guardar(): Promise<void> {
+
+    // Comprobar que los datos sean correctos
 
     if (!this.formularioValido()) {
+
+      await this.mostrarMensaje(
+        'Revisa los datos. Verifica el precio y el stock.',
+        'warning'
+      );
+
       return;
     }
 
+
+    // Crear objeto actualizado
+
     const productoActualizado = {
 
-      nombre: this.nombre,
+      nombre: this.nombre.trim(),
 
-      precio: this.precio,
+      precio: Number(this.precio),
 
       categoria: this.categoria,
 
-      descripcion: this.descripcion,
+      descripcion: this.descripcion.trim(),
 
-      stock: this.stock,
+      stock: Number(this.stock),
 
       disponible:
-        !this.noDisponible && this.stock > 0
+        !this.noDisponible && Number(this.stock) > 0
 
     };
+
+
+    // Mostrar información en consola
 
     console.log(
       'Producto actualizado:',
       productoActualizado
     );
 
+
+    // Confirmar actualización
+
+    await this.mostrarMensaje(
+      'Cambios validados correctamente',
+      'success'
+    );
+
+  }
+
+
+  async mostrarMensaje(
+    mensaje: string,
+    color: 'success' | 'warning' | 'danger'
+  ): Promise<void> {
+
     const toast = await this.toastController.create({
 
-      message: 'Cambios validados correctamente',
+      message: mensaje,
 
-      duration: 2000,
+      duration: 2500,
 
       position: 'bottom',
 
-      color: 'success'
+      color: color,
+
+      buttons: [
+        {
+          text: 'OK',
+          role: 'cancel'
+        }
+      ]
 
     });
 
     await toast.present();
+
   }
 
-  volver() {
+
+  volver(): void {
+
     this.router.navigate(['/menu']);
+
   }
 
 }
-
 
