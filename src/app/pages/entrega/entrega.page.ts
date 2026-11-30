@@ -11,11 +11,7 @@ import { IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonImg, IonItem,
   styleUrls: ['./entrega.page.scss'],
   standalone: true,
   imports: [
-    CommonModule,
-    IonButton, IonButtons, IonContent, 
-    IonHeader, IonIcon, IonImg, 
-    IonItem, IonLabel, IonList, IonTitle, 
-    IonToolbar 
+    CommonModule,IonContent,IonIcon,
   ]
 })
 

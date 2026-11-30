@@ -12,10 +12,8 @@ import { IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonImg, IonItem,
   standalone: true,
   imports: [
     CommonModule,
-    IonButton, IonButtons, IonContent, 
-    IonHeader, IonIcon, IonImg, 
-    IonItem, IonLabel, IonList, IonTitle, 
-    IonToolbar 
+    IonContent, 
+
 
   ]
 })

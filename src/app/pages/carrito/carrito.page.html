@@ -87,7 +87,7 @@
               <div class="quantity-control">
 
                 <button
-                  (click)="disminuir(producto.id)"
+                  (click)="disminuir(producto)" 
                   aria-label="Disminuir cantidad">
 
                   <ion-icon name="remove-outline"></ion-icon>
@@ -97,7 +97,7 @@
                 <span>{{ producto.cantidad }}</span>
 
                 <button
-                  (click)="aumentar(producto.id)"
+                  (click)="aumentar(producto)"
                   aria-label="Aumentar cantidad">
 
                   <ion-icon name="add-outline"></ion-icon>
@@ -175,6 +175,18 @@
             {{ subtotal | currency:'MXN':'symbol':'1.2-2' }}
           </strong>
         </div>
+
+            <div class="cash-notice">
+              <ion-icon name="wallet-outline"></ion-icon>
+
+              <div>
+                <strong>Pago en efectivo</strong>
+                <p>
+                  Realiza tu pago en efectivo al recibir o recoger
+                  tu pedido.
+                </p>
+              </div>
+            </div>
 
         <div class="summary-row">
           <span>Cargo de servicio</span>

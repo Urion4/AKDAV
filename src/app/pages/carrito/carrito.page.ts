@@ -18,11 +18,7 @@ interface Producto {
   styleUrls: ['./carrito.page.scss'],
   standalone: true,
   imports: [
-    CommonModule,
-    IonButton, IonButtons, IonContent, 
-    IonHeader, IonIcon, IonImg, 
-    IonItem, IonLabel, IonList, IonTitle, 
-    IonToolbar 
+    CommonModule,IonIcon,IonContent
   ]
 })
 
@@ -64,7 +60,6 @@ export class CarritoPage {
     );
 
   }
-
   // Calcular total
   get total(): number {
 
@@ -163,7 +158,34 @@ export class CarritoPage {
     await alerta.present();
 
   }
+    get cantidadProductos(): number {
+      return this.productos.reduce(
+        (total, producto) => total + producto.cantidad,
+        0
+      );
+    }
 
+    async vaciarCarrito(): Promise<void> {
+
+  const alert = await this.alertController.create({
+    header: 'Vaciar carrito',
+    message: '¿Deseas eliminar todos los alimentos?',
+    buttons: [
+      {
+        text: 'Cancelar',
+        role: 'cancel'
+      },
+      {
+        text: 'Sí, vaciar',
+        handler: () => {
+          this.productos = [];
+        }
+      }
+    ]
+  });
+
+  await alert.present();
+}
   // Regresar
   volver() {
 
