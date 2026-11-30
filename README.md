@@ -3,7 +3,7 @@
 
 **AKDAV** es una aplicación móvil orientada a facilitar la consulta y solicitud de alimentos dentro de un entorno escolar, ofreciendo una alternativa digital para agilizar el servicio de cafetería y mejorar la experiencia de estudiantes y personal de la institución.
 ## 📌 Descripción del proyecto
-El propósito de AKDAV es permitir que los estudiantes y el personal puedan consultar los alimentos disponibles en la cafetería y realizar pedidos desde sus dispositivos móviles, evitando permanecer demasiado tiempo en las filas.\
+El propósito de AKDAV es permitir que los estudiantes y el personal puedan consultar los alimentos disponibles en la cafetería y realizar pedidos desde sus dispositivos móviles, evitando permanecer demasiado tiempo en las filas.
 
 La aplicación contempla dos modalidades de entrega:
 
@@ -109,4 +109,4 @@ Este proyecto se encuentra en desarrollo. La licencia y condiciones de distribuc
 <p align="center">
 &#x20; AKDAV – Tu comida favorita, sin largas filas.🍔
 </p>
-
+††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††
