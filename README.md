@@ -109,4 +109,4 @@ Este proyecto se encuentra en desarrollo. La licencia y condiciones de distribuc
 <p align="center">
 &#x20; AKDAV – Tu comida favorita, sin largas filas.🍔
 </p>
-††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††††
+
