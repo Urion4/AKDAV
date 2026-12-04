@@ -8,16 +8,17 @@
       PEDIDO / NÚMERO DE ENTREGA
     </div>
 
+
     <!-- Navegación -->
     <div class="navbar">
 
-      <button class="menu-button">
+      <button class="menu-button" (click)="abrirMenu()">
         <ion-icon name="menu-outline"></ion-icon>
       </button>
 
       <h2>Tu pedido</h2>
 
-      <button class="cart-icon">
+      <button class="cart-icon" (click)="irAlCarrito()">
         <ion-icon name="cart-outline"></ion-icon>
       </button>
 
@@ -126,7 +127,8 @@
     </div>
 
     <!-- Botón seguimiento -->
-    <button class="tracking-button">
+    <button class="tracking-button"
+            (click)="seguirPedido()">
 
       Seguir mi pedido
 
@@ -135,7 +137,8 @@
     </button>
 
     <!-- Botón inicio -->
-    <button class="home-button">
+    <button class="home-button"
+            (click)="volverInicio()">
 
       Volver al inicio
 
