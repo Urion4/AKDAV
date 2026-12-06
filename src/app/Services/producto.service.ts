@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Producto {
   productoID: number;
@@ -17,7 +18,7 @@ export interface Producto {
 })
 export class ProductoService {
 
-  private apiUrl = 'http://localhost:5207/api/productos';
+  private apiUrl = `${environment.apiUrl}/api/productos`;
 
   constructor(private http: HttpClient) {}
 
@@ -25,8 +26,8 @@ export class ProductoService {
     return this.http.get<Producto[]>(this.apiUrl);
   }
 
-  obtenerProductoPorId(id: number): Observable<Producto[]> {
-    return this.http.get<Producto[]>(this.apiUrl);
+  obtenerProductoPorId(id: number): Observable<Producto> {
+    return this.http.get<Producto>(`${this.apiUrl}/${id}`);
   }
 
 }

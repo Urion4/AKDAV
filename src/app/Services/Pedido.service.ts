@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
+import { environment } from '../../environments/environment';
+
 
 import { AuthService } from '../Services/auth.service';
 
@@ -43,7 +45,7 @@ export interface PedidoHistorial {
 })
 export class PedidoService {
 
-  private apiUrl = 'http://localhost:5207/api/pedidos';
+  private apiUrl = `${environment.apiUrl}/api/pedidos`;
 
   constructor(
     private http: HttpClient,

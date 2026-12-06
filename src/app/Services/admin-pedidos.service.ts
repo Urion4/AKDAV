@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AuthService } from '../Services/auth.service';
+import { environment } from '../../environments/environment';
+
 
 export interface ProductoPedidoAdmin {
   productoID: number;
@@ -36,7 +38,7 @@ export interface RespuestaActualizarEstado {
 })
 export class AdminPedidosService {
 
-  private apiUrl = 'http://localhost:5207/api/admin/pedidos';
+  private apiUrl = `${environment.apiUrl}/api/admin/pedidos`;
 
   constructor(
     private http: HttpClient,

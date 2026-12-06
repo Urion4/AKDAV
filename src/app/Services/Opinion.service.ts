@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
+import { environment } from '../../environments/environment';
+
 
 import { AuthService } from '../Services/auth.service';
 
@@ -24,7 +26,7 @@ export interface OpinionRegistrada {
 })
 export class OpinionService {
 
-  private apiUrl = 'http://localhost:5207/api/opiniones';
+  private apiUrl = `${environment.apiUrl}/api/opiniones`;
 
   constructor(
     private http: HttpClient,
