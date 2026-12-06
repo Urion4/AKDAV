@@ -201,36 +201,28 @@ app.MapGet("/api/productos", async (AKDAVDB db) =>
 // ==========================================
 
 
+
 app.MapGet("/api/health/database", async (AKDAVDB db) =>
 {
     try
     {
-        bool conectado = await db.Database.CanConnectAsync();
+        await db.Database.OpenConnectionAsync();
 
-        if (conectado)
+        await db.Database.CloseConnectionAsync();
+
+        return Results.Ok(new
         {
-            return Results.Ok(new
-            {
-                mensaje = "Conexion con Supabase PostgreSQL exitosa",
-                estado = "Conectado"
-            });
-        }
-
-        Console.WriteLine(
-            "La conexión con PostgreSQL no pudo establecerse."
-        );
-
-        return Results.Problem(
-            "No fue posible conectar con Supabase PostgreSQL."
-        );
+            mensaje = "Conexion con Supabase PostgreSQL exitosa",
+            estado = "Conectado"
+        });
     }
     catch (Exception ex)
     {
-        Console.WriteLine("ERROR DE CONEXION CON SUPABASE:");
+        Console.WriteLine("ERROR REAL DE POSTGRESQL:");
         Console.WriteLine(ex.ToString());
 
         return Results.Problem(
-            "Error al intentar conectar con la base de datos."
+            "No fue posible conectar con Supabase PostgreSQL."
         );
     }
 });
