@@ -1,58 +1,123 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AlertController } from '@ionic/angular';
+import { AlertController, IonContent, IonIcon } from '@ionic/angular';
 import { Router } from '@angular/router';
-import { IonContent,IonIcon } from '@ionic/angular'; 
+
+import { CarritoService } from '../../Services/carrito.service';
+import { PedidoService } from '../../Services/Pedido.service';
+
+interface ProductoPedidoVista {
+  productoID: number;
+  nombre: string;
+  precio: number;
+  cantidad: number;
+}
 
 @Component({
   selector: 'app-tupedido',
   templateUrl: './tupedido.page.html',
   styleUrls: ['./tupedido.page.scss'],
   standalone: true,
-  imports: [
-    CommonModule,IonContent,IonIcon
-  ]
+  imports: [CommonModule, IonContent, IonIcon]
 })
+export class TupedidoPage implements OnInit {
 
-export class TupedidoPage {
+  numeroPedido = '';
+  nombreCliente = 'Tu cuenta';
+  ubicacion = 'Cafetería correspondiente';
+  tipoEntrega = 'Recoger en cafetería';
+  horaEntrega = 'Por confirmar';
+  direccionEntrega = 'Acude a la cafetería donde se preparará tu pedido.';
 
-  numeroPedido = 'AKD-00127';
+  productos: ProductoPedidoVista[] = [];
 
-  nombreCliente = 'Andrea López';
-  ubicacion = 'Edificio B / Salón 204';
+  pedidoConfirmado = false;
+  procesando = false;
+  estadoPedido = '';
+  mensajeError = '';
 
-  tipoEntrega = 'Desayuno';
-  horaEntrega = '10:40-10:50';
-
-  direccionEntrega = 'Destino y horario de entrega.';
-
-  productos = [
-    {
-      id: 1,
-      nombre: 'Hamburguesa clásica',
-      precio: 45,
-      cantidad: 1
-    },
-    {
-      id: 2,
-      nombre: 'Tacos',
-      precio: 35,
-      cantidad: 1
-    }
-  ];
+  private totalServidor: number | null = null;
 
   constructor(
     private router: Router,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private carritoService: CarritoService,
+    private pedidoService: PedidoService
   ) {}
 
+  ngOnInit() {
+    this.productos = this.carritoService.obtenerProductos().map(producto => ({
+      productoID: producto.productoID,
+      nombre: producto.nombre,
+      precio: producto.precio,
+      cantidad: producto.cantidad
+    }));
+
+    if (this.productos.length === 0) {
+      this.router.navigate(['/carrito']);
+    }
+  }
+
   get total(): number {
+    if (this.totalServidor !== null) {
+      return this.totalServidor;
+    }
+
     return this.productos.reduce(
-      (suma, producto) =>
-        suma + producto.precio * producto.cantidad,
+      (suma, producto) => suma + producto.precio * producto.cantidad,
       0
     );
+  }
+
+  confirmarPedido() {
+    if (this.procesando || this.pedidoConfirmado) {
+      return;
+    }
+
+    if (this.productos.length === 0) {
+      this.mensajeError = 'No hay productos en tu carrito.';
+      return;
+    }
+
+    this.procesando = true;
+    this.mensajeError = '';
+
+    const productosEnviar = this.productos.map(producto => ({
+      productoID: producto.productoID,
+      cantidad: producto.cantidad
+    }));
+
+    this.pedidoService.crearPedido(productosEnviar).subscribe({
+
+      next: (respuesta) => {
+
+        // Vaciar el carrito después de registrar correctamente el pedido.
+        this.carritoService.vaciarCarrito();
+
+        this.procesando = false;
+
+        // Enviar los datos del pedido a la página Entrega.
+        this.router.navigate(['/entrega'], {
+          state: {
+            pedido: respuesta
+          }
+        });
+
+      },
+
+      error: (error: any) => {
+
+        this.procesando = false;
+
+        this.mensajeError =
+          error.error?.mensaje ||
+          error.message ||
+          'No fue posible registrar tu pedido. Intenta nuevamente.';
+
+      }
+
+    });
   }
 
   async abrirMenu() {
@@ -70,10 +135,11 @@ export class TupedidoPage {
   }
 
   seguirPedido() {
-    this.router.navigate(['/seguimiento']);
+    this.router.navigate(['/mis-pedidos']);
   }
 
   volverInicio() {
     this.router.navigate(['/home']);
   }
+
 }

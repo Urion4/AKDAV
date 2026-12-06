@@ -1,132 +1,232 @@
+
+<ion-header>
+  <ion-toolbar class="cart-toolbar">
+
+    <ion-buttons slot="start">
+      <ion-back-button
+        defaultHref="/home"
+        text="Volver">
+      </ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Mi carrito</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
 <ion-content [fullscreen]="true" class="cart-content">
 
   <div class="cart-container">
 
-    <!-- Encabezado -->
-    <div class="top-label">
-      PEDIR / REVISAR CARRITO
-    </div>
+    <!-- ENCABEZADO -->
+    <div class="cart-heading">
+      <div>
+        <h1>Mi carrito</h1>
+        <p>Revisa tus productos antes de continuar.</p>
+      </div>
 
-    
-
-    <!-- Navegación -->
-    <div class="navbar">
-      <button class="back-button" (click)="volver()">
-        <ion-icon name="arrow-back-outline"></ion-icon>
-      </button>
-
-      <h2>Mi carrito</h2>
-
-      <button class="cart-icon">
+      <div class="cart-heading-icon">
         <ion-icon name="cart-outline"></ion-icon>
-      </button>
+      </div>
     </div>
 
-    <!-- Información -->
-    <div class="cart-info">
-      <p>{{ productos.length }} productos · Revisa antes de confirmar</p>
+    <!-- CARRITO VACÍO -->
+    <div class="empty-cart" *ngIf="productos.length === 0">
+
+      <div class="empty-cart-icon">
+        <ion-icon name="cart-outline"></ion-icon>
+      </div>
+
+      <h2>Tu carrito está vacío</h2>
+
+      <p>
+        Todavía no has agregado ningún producto.
+        ¡Explora nuestro menú y encuentra algo delicioso!
+      </p>
+
+      <ion-button
+        expand="block"
+        class="primary-button"
+        (click)="volverInicio()">
+
+        <ion-icon name="restaurant-outline" slot="start"></ion-icon>
+        Explorar menú
+
+      </ion-button>
+
     </div>
 
-    <!-- Productos -->
-    <div class="products-container">
+    <!-- PRODUCTOS DEL CARRITO -->
+    <ng-container *ngIf="productos.length > 0">
 
-      <div class="product-card" *ngFor="let producto of productos">
+      <div class="cart-products-heading">
 
-        <div class="product-image">
-          <img [src]="producto.imagen" [alt]="producto.nombre">
-        </div>
+        <h2>Productos agregados</h2>
 
-        <div class="product-details">
+        <span>
+          {{ cantidadTotal }}
+          {{ cantidadTotal === 1 ? 'producto' : 'productos' }}
+        </span>
 
-          <div class="product-header">
-            <div>
-              <h3>{{ producto.nombre }}</h3>
-              <p>
-                {{ producto.precio | currency:'MXN':'symbol':'1.2-2' }}
-                por unidad
-              </p>
+      </div>
+
+      <ion-card
+        class="cart-product-card"
+        *ngFor="let producto of productos">
+
+        <ion-card-content>
+
+          <div class="cart-product">
+
+            <!-- ICONO DEL PRODUCTO -->
+            <div class="product-image">
+              {{ obtenerIconoCategoria(producto.categoria) }}
             </div>
 
-            <button class="delete-button"
-                    (click)="eliminarProducto(producto.id)">
+            <!-- INFORMACIÓN -->
+            <div class="product-information">
+
+              <span class="product-category">
+                {{ producto.categoria }}
+              </span>
+
+              <h3>{{ producto.nombre }}</h3>
+
+              <p>{{ producto.cafeteria }}</p>
+
+              <strong class="product-price">
+                {{ producto.precio | currency:'MXN':'symbol':'1.2-2' }}
+              </strong>
+
+            </div>
+
+            <!-- ELIMINAR -->
+            <ion-button
+              fill="clear"
+              class="delete-button"
+              aria-label="Eliminar producto"
+              (click)="eliminarProducto(producto.productoID)">
+
               <ion-icon name="trash-outline"></ion-icon>
-            </button>
+
+            </ion-button>
+
           </div>
 
-          <div class="product-bottom">
+          <!-- CANTIDAD Y SUBTOTAL -->
+          <div class="product-footer">
 
             <div class="quantity-control">
 
-              <button (click)="disminuir(producto)">
+              <ion-button
+                fill="clear"
+                class="quantity-button"
+                [disabled]="producto.cantidad <= 1"
+                aria-label="Disminuir cantidad"
+                (click)="disminuirCantidad(producto)">
+
                 <ion-icon name="remove-outline"></ion-icon>
-              </button>
 
-              <span>{{ producto.cantidad }}</span>
+              </ion-button>
 
-              <button (click)="aumentar(producto)">
+              <span class="quantity-number">
+                {{ producto.cantidad }}
+              </span>
+
+              <ion-button
+                fill="clear"
+                class="quantity-button"
+                aria-label="Aumentar cantidad"
+                (click)="aumentarCantidad(producto)">
+
                 <ion-icon name="add-outline"></ion-icon>
-              </button>
+
+              </ion-button>
 
             </div>
 
-            <strong>
-              {{ producto.precio * producto.cantidad | currency:'MXN':'symbol':'1.2-2' }}
-            </strong>
+            <div class="product-subtotal">
+              <span>Subtotal</span>
+
+              <strong>
+                {{ producto.precio * producto.cantidad | currency:'MXN':'symbol':'1.2-2' }}
+              </strong>
+            </div>
 
           </div>
 
-        </div>
+        </ion-card-content>
+
+      </ion-card>
+
+      <!-- VACIAR CARRITO -->
+      <div class="clear-cart-container">
+
+        <ion-button
+          fill="clear"
+          class="clear-cart-button"
+          (click)="vaciarCarrito()">
+
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Vaciar carrito
+
+        </ion-button>
+
       </div>
 
-      <!-- Carrito vacío -->
-      <div class="empty-cart" *ngIf="productos.length === 0">
-        <ion-icon name="cart-outline"></ion-icon>
-        <h3>Tu carrito está vacío</h3>
-        <p>Agrega alimentos para comenzar tu pedido.</p>
-      </div>
+      <!-- RESUMEN -->
+      <ion-card class="summary-card">
 
-    </div>
+        <ion-card-content>
 
-    <!-- Agregar alimentos -->
-    <button class="add-food" (click)="agregarAlimento()">
-      + Agregar más alimentos
-    </button>
+          <h2>Resumen de compra</h2>
 
-    <!-- Resumen -->
-    <div class="summary-card">
+          <div class="summary-row">
+            <span>Productos</span>
+            <strong>{{ cantidadTotal }}</strong>
+          </div>
 
-      <div class="summary-row">
-        <span>Subtotal</span>
-        <strong>
-          {{ subtotal | currency:'MXN':'symbol':'1.2-2' }}
-        </strong>
-      </div>
+          <div class="summary-row">
+            <span>Subtotal</span>
 
-      <div class="summary-row">
-        <span>Cargo de servicio</span>
-        <strong>
-          {{ cargoServicio | currency:'MXN':'symbol':'1.2-2' }}
-        </strong>
-      </div>
+            <strong>
+              {{ subtotal | currency:'MXN':'symbol':'1.2-2' }}
+            </strong>
+          </div>
 
-      <div class="summary-total">
-        <span>Total</span>
-        <strong>
-          {{ total | currency:'MXN':'symbol':'1.2-2' }}
-        </strong>
-      </div>
+          <div class="summary-divider"></div>
 
-    </div>
+          <div class="summary-total">
+            <span>Total</span>
 
-    <!-- Confirmar pedido -->
-    <button class="checkout-button"
-            [disabled]="productos.length === 0"
-            (click)="confirmarPedido()">
+            <strong>
+              {{ subtotal | currency:'MXN':'symbol':'1.2-2' }}
+            </strong>
+          </div>
 
-      Confirmar pedido
+          <p class="summary-note">
+            El total corresponde a los productos agregados.
+          </p>
 
-      <ion-icon name="arrow-forward-outline"></ion-icon>
-    </button>
+          <ion-button
+            expand="block"
+            class="continue-button"
+            (click)="continuarPedido()">
+
+            Continuar con el pedido
+
+            <ion-icon
+              name="arrow-forward-outline"
+              slot="end">
+            </ion-icon>
+
+          </ion-button>
+
+        </ion-card-content>
+
+      </ion-card>
+
+    </ng-container>
 
   </div>
 

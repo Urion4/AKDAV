@@ -1,0 +1,357 @@
+
+.opiniones-content {
+  --background: #FFF9E9;
+}
+
+.opiniones-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 22px 18px 35px;
+  box-sizing: border-box;
+}
+
+/* Encabezado */
+.top-label {
+  text-align: center;
+  color: #E83F46;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+/* Navegación */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+
+  h2 {
+    color: #4B2B26;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #4B2B26;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+}
+
+.navbar-space {
+  width: 42px;
+  height: 42px;
+}
+
+/* Introducción */
+.opinion-intro {
+  text-align: center;
+  margin-bottom: 24px;
+
+  h1 {
+    color: #4B2B26;
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.25;
+    margin: 15px 0 9px;
+  }
+
+  p {
+    color: #8A7770;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+.opinion-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #FFF0E9;
+  color: #E83F46;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 36px;
+  }
+}
+
+/* Referencia del pedido */
+.pedido-reference {
+  background: #FFFFFF;
+  border: 1px solid #F0E9E4;
+  border-radius: 16px;
+  padding: 15px 18px;
+  margin-bottom: 18px;
+
+  span {
+    display: block;
+    color: #A18D85;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+  }
+
+  h3 {
+    color: #E83F46;
+    font-size: 19px;
+    font-weight: 900;
+    margin: 6px 0 0;
+  }
+}
+
+/* Tarjeta principal */
+.opinion-card,
+.success-card {
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: 23px 19px;
+  box-shadow: 0 7px 24px rgba(75, 43, 38, 0.07);
+  border: 1px solid rgba(75, 43, 38, 0.05);
+}
+
+.opinion-card {
+  h2 {
+    color: #4B2B26;
+    font-size: 17px;
+    font-weight: 900;
+    text-align: center;
+    margin: 0 0 8px;
+  }
+}
+
+.rating-description {
+  color: #8A7770;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.5;
+  margin: 0 0 17px;
+}
+
+/* Estrellas */
+.stars-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0 8px;
+
+  button {
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ion-icon {
+      font-size: 34px;
+      color: #D8CEC7;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    &.selected ion-icon {
+      color: #E8A52B;
+    }
+
+    &:active ion-icon {
+      transform: scale(1.15);
+    }
+  }
+}
+
+.rating-text {
+  color: #E83F46;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  min-height: 18px;
+  margin: 8px 0 23px;
+}
+
+/* Comentario */
+.comment-section {
+  position: relative;
+  margin-top: 15px;
+
+  label {
+    display: block;
+    color: #4B2B26;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  ion-textarea {
+    --background: #FFFCF7;
+    --color: #4B2B26;
+    --placeholder-color: #A18D85;
+    --padding-start: 13px;
+    --padding-end: 13px;
+    --padding-top: 13px;
+    --padding-bottom: 13px;
+
+    border: 1px solid #EDE2D9;
+    border-radius: 13px;
+    font-size: 13px;
+  }
+}
+
+.character-count {
+  display: block;
+  text-align: right;
+  color: #A18D85;
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+/* Mensajes */
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #C43C3C;
+  background: #FFEAEA;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 17px;
+  font-size: 12px;
+  line-height: 1.5;
+
+  ion-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+}
+
+/* Botón enviar */
+.submit-button {
+  width: 100%;
+  min-height: 51px;
+  background: #E83F46;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: 800;
+  margin-top: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+
+  ion-spinner {
+    width: 20px;
+    height: 20px;
+    color: #FFFFFF;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+/* Confirmación */
+.success-card {
+  text-align: center;
+
+  h2 {
+    color: #4B2B26;
+    font-size: 21px;
+    font-weight: 900;
+    margin: 16px 0 9px;
+  }
+
+  p {
+    color: #8A7770;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+.success-icon {
+  width: 75px;
+  height: 75px;
+  background: #E3F5E8;
+  color: #27834A;
+  border-radius: 50%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 39px;
+  }
+}
+
+.submitted-stars {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 18px;
+
+  ion-icon {
+    color: #E8A52B;
+    font-size: 25px;
+  }
+}
+
+/* Volver al inicio */
+.home-button {
+  width: 100%;
+  height: 51px;
+  background: #FFFFFF;
+  color: #4B2B26;
+  border: 1px solid #EDE2D9;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 380px) {
+  .opiniones-container {
+    padding: 18px 13px 30px;
+  }
+
+  .opinion-card,
+  .success-card {
+    padding: 19px 15px;
+  }
+
+  .stars-container {
+    gap: 4px;
+
+    button ion-icon {
+      font-size: 30px;
+    }
+  }
+
+  .opinion-intro h1 {
+    font-size: 22px;
+  }
+}

@@ -1,418 +1,309 @@
 
-/* =================================
-   COLORES AKDAV
-================================= */
-
-:host {
-  --color-fondo: #FFF9E8;
-  --color-beige: #FFEFD4;
-  --color-blanco: #FFFFFF;
-  --color-rojo: #BA2634;
-  --color-cafe: #46342F;
-  --color-secundario: #88766D;
-  --color-borde: #F0E5D6;
-  --color-verde: #E7F4EB;
-  --color-verde-texto: #47785A;
-}
-
-/* =================================
-   FONDO
-================================= */
-
 .delivery-content {
-  --background: var(--color-fondo);
+  --background: #FFF9E9;
 }
 
 .delivery-container {
   width: 100%;
-  max-width: 500px;
-  min-height: 100%;
-  margin: auto;
-  padding-bottom: 18px;
-  background: var(--color-fondo);
-  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 22px 18px 35px;
+  box-sizing: border-box;
 }
 
-/* =================================
-   ENCABEZADO
-================================= */
-
+/* Encabezado */
 .top-label {
-  padding: 7px 16px;
-  background: var(--color-beige);
-  color: var(--color-rojo);
-  font-size: 10px;
-  font-weight: bold;
-}
-
-/* =================================
-   BARRA DE ESTADO
-================================= */
-
-.status-bar {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 16px;
+  text-align: center;
+  color: #E83F46;
   font-size: 11px;
-  font-weight: bold;
-  color: var(--color-cafe);
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
 }
 
-/* =================================
-   NAVEGACIÓN
-================================= */
-
+/* Navegación */
 .navbar {
   display: flex;
   align-items: center;
-  padding: 9px 16px;
-  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 28px;
 
   h2 {
-    flex: 1;
-    font-size: 14px;
-    font-weight: bold;
-    color: var(--color-cafe);
+    color: #4B2B26;
+    font-size: 19px;
+    font-weight: 800;
     margin: 0;
   }
 
-  ion-icon {
+  button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #4B2B26;
     font-size: 21px;
-    color: var(--color-rojo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
   }
 }
 
-.back-button,
-.cart-icon {
-  border: none;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-/* =================================
-   CONFIRMACIÓN
-================================= */
-
+/* Confirmación */
 .confirmation {
   text-align: center;
-  padding: 14px 12px 12px;
+  margin-bottom: 25px;
 
   h1 {
-    font-size: 18px;
-    font-weight: bold;
-    color: var(--color-cafe);
-    margin: 12px 0 7px;
+    color: #4B2B26;
+    font-size: 25px;
+    font-weight: 900;
+    margin: 14px 0 8px;
   }
 
   p {
-    font-size: 10px;
-    color: var(--color-secundario);
-    margin: 0;
+    color: #8A7770;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 330px;
   }
 }
 
 .success-icon {
-  width: 43px;
-  height: 43px;
-  border: 1px solid #8FB99B;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
   border-radius: 50%;
-  margin: auto;
+  background: #E3F5E8;
+  color: #27834A;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 
   ion-icon {
-    font-size: 22px;
-    color: #79A985;
+    font-size: 38px;
   }
 }
 
-/* =================================
-   RECIBO
-================================= */
-
+/* Recibo */
 .receipt-card {
-  background: var(--color-blanco);
-  border: 1px solid var(--color-borde);
-  border-radius: 17px;
-  margin: 0 15px;
-  padding: 11px 9px;
+  background: #FFFFFF;
+  border-radius: 23px;
+  padding: 23px 19px;
+  box-shadow: 0 7px 25px rgba(75, 43, 38, 0.08);
+  border: 1px solid rgba(75, 43, 38, 0.06);
 }
 
-/* LOGOTIPO */
-
+/* Logotipo */
 .logo-container {
-  width: 80px;
-  height: 52px;
-  margin: 0 auto 5px;
   display: flex;
   justify-content: center;
-  align-items: center;
+  margin-bottom: 17px;
 
   img {
-    width: 75px;
-    height: 50px;
+    width: 85px;
+    height: 85px;
     object-fit: contain;
   }
 }
 
-/* NÚMERO DE PEDIDO */
-
+/* Folio */
 .receipt-heading {
   text-align: center;
-  margin-bottom: 9px;
+  margin-bottom: 15px;
 
   span {
-    display: block;
-    font-size: 8px;
-    font-weight: bold;
-    color: var(--color-secundario);
-    margin-bottom: 5px;
+    color: #A18D85;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
   }
 
   h2 {
-    color: var(--color-rojo);
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-    margin: 0;
+    color: #E83F46;
+    font-size: 25px;
+    font-weight: 900;
+    margin: 7px 0 0;
   }
 }
 
-/* =================================
-   ESTADO DE ENTREGA
-================================= */
-
+/* Estado */
 .delivery-status {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 20px;
+  padding: 9px 16px;
+  border-radius: 20px;
+  background: #FFF1D9;
+  color: #A66B18;
+  font-size: 12px;
+  font-weight: 800;
   display: flex;
   align-items: center;
-  gap: 5px;
-  background: var(--color-verde);
-  color: var(--color-verde-texto);
-  border-radius: 9px;
-  padding: 8px 9px;
-  font-size: 9px;
-  margin-bottom: 9px;
+  justify-content: center;
+  gap: 7px;
 
   ion-icon {
-    font-size: 13px;
+    font-size: 17px;
   }
 }
 
-/* =================================
-   CLIENTE
-================================= */
-
+/* Información */
 .customer-info {
-  font-size: 9px;
-  color: var(--color-cafe);
-  margin: 8px 0;
-}
-
-/* =================================
-   SEPARADORES
-================================= */
-
-.divider {
-  height: 1px;
-  background: var(--color-borde);
-  margin: 9px 0;
-}
-
-/* =================================
-   PRODUCTOS
-================================= */
-
-.products-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 11px;
+
+  p {
+    color: #76635C;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  strong {
+    color: #4B2B26;
+    font-weight: 800;
+  }
+}
+
+/* Separadores */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: #F0E9E4;
+  margin: 19px 0;
+}
+
+/* Productos */
+.products-list {
+  h3 {
+    color: #4B2B26;
+    font-size: 15px;
+    font-weight: 900;
+    margin: 0 0 16px;
+  }
 }
 
 .product-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-
-  span {
-    font-size: 9px;
-    color: var(--color-cafe);
-  }
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 13px;
+  color: #76635C;
+  font-size: 12px;
+  line-height: 1.5;
 
   strong {
-    font-size: 10px;
-    color: var(--color-cafe);
+    color: #4B2B26;
     white-space: nowrap;
+    font-weight: 800;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
   }
 }
 
-.service-row {
-  margin-top: 5px;
-}
-
-/* =================================
-   TOTAL
-================================= */
-
+/* Total */
 .total-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 10px 0;
 
   span {
-    font-size: 13px;
-    font-weight: bold;
-    color: var(--color-cafe);
+    color: #4B2B26;
+    font-size: 15px;
+    font-weight: 800;
   }
 
   strong {
-    font-size: 17px;
-    font-weight: bold;
-    color: var(--color-rojo);
+    color: #E83F46;
+    font-size: 23px;
+    font-weight: 900;
   }
 }
 
-/* =================================
-   PAGO
-================================= */
-
-.payment-details {
+/* Lugar de recogida */
+.pickup-info {
   display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-top: 9px;
-}
-
-.payment-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  span {
-    font-size: 9px;
-    color: var(--color-cafe);
-  }
-
-  strong {
-    font-size: 10px;
-    color: var(--color-cafe);
-  }
-
-  .pending-value {
-    color: var(--color-verde-texto);
-  }
-}
-
-/* =================================
-   PAGO COMPLETADO
-================================= */
-
-.payment-complete {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--color-verde-texto);
-  font-size: 8px;
-  font-weight: bold;
-  margin-top: 10px;
+  align-items: flex-start;
+  gap: 11px;
+  background: #FFF5F0;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 21px;
+  color: #765F58;
 
   ion-icon {
+    color: #E83F46;
+    font-size: 23px;
+    flex-shrink: 0;
+  }
+
+  strong {
+    display: block;
+    color: #4B2B26;
     font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 5px;
+  }
+
+  p {
+    color: #765F58;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0;
   }
 }
 
-/* =================================
-   NOTA
-================================= */
-
+/* Nota */
 .receipt-note {
-  font-size: 8px;
-  line-height: 1.4;
-  color: #9B9088;
-  margin-top: 9px;
-}
-
-/* =================================
-   BOTÓN OPINIÓN
-================================= */
-
-.review-button {
-  display: block;
-  width: calc(100% - 30px);
-  height: 40px;
-  margin: 12px 15px 0;
-  border: none;
-  border-radius: 25px;
-  background: var(--color-rojo);
-  color: white;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-/* =================================
-   TEXTO DE OPINIÓN
-================================= */
-
-.review-caption {
   text-align: center;
-  font-size: 9px;
-  color: var(--color-secundario);
-  margin: 10px 0;
+  color: #A18D85;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 19px;
 }
 
-/* =================================
-   HISTORIAL
-================================= */
+/* Botones */
+.history-button,
+.home-button {
+  width: 100%;
+  height: 51px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
 
 .history-button {
-  width: calc(100% - 30px);
-  height: 40px;
-  margin: 0 15px 10px;
-  background: var(--color-blanco);
-  border: 1px solid var(--color-borde);
-  border-radius: 25px;
-  color: var(--color-rojo);
-  font-size: 10px;
-  font-weight: bold;
+  margin-top: 22px;
+  background: #E83F46;
+  color: #FFFFFF;
+  border: none;
 }
-
-/* =================================
-   VOLVER AL INICIO
-================================= */
 
 .home-button {
-  width: calc(100% - 30px);
-  height: 40px;
-  margin: 0 15px;
-  background: var(--color-blanco);
-  border: 1px solid var(--color-borde);
-  border-radius: 25px;
-  color: var(--color-rojo);
-  font-size: 10px;
-  font-weight: bold;
+  margin-top: 11px;
+  background: #FFFFFF;
+  color: #4B2B26;
+  border: 1px solid #EDE2D9;
 }
 
-/* =================================
-   RESPONSIVE
-================================= */
-
-@media (max-width: 360px) {
-
-  .confirmation h1 {
-    font-size: 16px;
+@media (max-width: 380px) {
+  .delivery-container {
+    padding: 18px 13px 30px;
   }
 
   .receipt-card {
-    padding: 10px 8px;
+    padding: 19px 15px;
   }
 
-  .receipt-heading h2 {
-    font-size: 21px;
+  .confirmation h1 {
+    font-size: 22px;
   }
-
 }

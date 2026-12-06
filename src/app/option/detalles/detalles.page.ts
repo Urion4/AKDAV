@@ -1,110 +1,159 @@
-import { Component } from '@angular/core';
+
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import {
-  IonContent,
-  IonIcon,
-  IonToggle,
-  ToastController
-} from '@ionic/angular';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { addIcons } from 'ionicons';
 import {
-  arrowBackOutline,
+  IonContent,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonButtons,
+  IonBackButton,
+  IonButton,
+  IonIcon,
+  IonCard,
+  IonCardContent,
+  IonSpinner
+} from '@ionic/angular';
+import {
   cartOutline,
-  alertCircleOutline
+  flashOutline,
+  restaurantOutline
 } from 'ionicons/icons';
+
+import {
+  Producto,
+  ProductoService
+} from '../../Services/producto.service';
+
+import { CarritoService } from '../../Services/carrito.service';
+
+addIcons({
+  cartOutline,
+  flashOutline,
+  restaurantOutline
+});
 
 @Component({
   selector: 'app-detalles',
+  standalone: true,
   templateUrl: './detalles.page.html',
   styleUrls: ['./detalles.page.scss'],
-  standalone: true,
   imports: [
-    CommonModule,
-    FormsModule,
-    IonContent,
-    IonIcon,
-    IonToggle
-  ]
+  CommonModule,
+  IonContent,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonButtons,
+  IonBackButton,
+  IonButton,
+  IonIcon,
+  IonCard,
+  IonCardContent,
+  IonSpinner
+]
 })
-export class DetallesPage {
+export class DetallesPage implements OnInit {
 
-  // Datos del producto
-  nombre: string = '';
-  precio: number | null = null;
-  categoria: string = 'Comida';
-  descripcion: string = '';
-
-  // Stock y disponibilidad
-  stock: number | null = 0;
-  noDisponible: boolean = true;
+  producto: Producto | null = null;
+  cargando = true;
+  error = false;
+  mensajeCarrito = '';
 
   constructor(
+    private route: ActivatedRoute,
     private router: Router,
-    private toastController: ToastController
-  ) {
-    addIcons({
-      arrowBackOutline,
-      cartOutline,
-      alertCircleOutline
-    });
-  }
+    private productoService: ProductoService,
+    private carritoService: CarritoService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
-  // VALIDAR STOCK
-  stockValido(): boolean {
-    return (
-      this.stock !== null &&
-      this.stock !== undefined &&
-      Number.isFinite(Number(this.stock)) &&
-      Number.isInteger(Number(this.stock)) &&
-      Number(this.stock) >= 0
+  ngOnInit() {
+    const id = Number(
+      this.route.snapshot.queryParamMap.get('productoId')
     );
-  }
 
-  // VALIDAR FORMULARIO
-  formularioValido(): boolean {
-    return (
-      this.nombre.trim().length > 0 &&
-      this.categoria.trim().length > 0 &&
-      this.precio !== null &&
-      Number.isFinite(Number(this.precio)) &&
-      Number(this.precio) > 0 &&
-      this.stockValido()
-    );
-  }
-
-  // GUARDAR CAMBIOS
-  async guardar() {
-
-    if (!this.formularioValido()) {
-      const toast = await this.toastController.create({
-        message: 'Revisa los datos del producto antes de continuar.',
-        duration: 2000,
-        position: 'bottom',
-        color: 'warning'
-      });
-
-      await toast.present();
+    if (!id || isNaN(id)) {
+      this.cargando = false;
+      this.error = true;
       return;
     }
 
-    const toast = await this.toastController.create({
-      message: 'Datos validados correctamente. Guardado pendiente de implementar.',
-      duration: 2500,
-      position: 'bottom',
-      color: 'success'
+    this.cargarProducto(id);
+  }
+
+  cargarProducto(id: number) {
+    this.cargando = true;
+    this.error = false;
+
+    this.productoService.obtenerProductos().subscribe({
+      next: (productos) => {
+        this.producto = productos.find(
+          p => Number(p.productoID) === id
+        ) ?? null;
+
+        this.error = !this.producto;
+        this.cargando = false;
+
+        this.cdr.detectChanges();
+      },
+
+      error: (error) => {
+        console.error('Error al consultar productos:', error);
+
+        this.error = true;
+        this.cargando = false;
+
+        this.cdr.detectChanges();
+      }
     });
-
-    await toast.present();
-
-    // Aquí posteriormente conectaremos el guardado
-    // con la base de datos o API de AKDAV.
   }
 
-  // REGRESAR
-  volver() {
-    this.router.navigate(['/menu']);
+  obtenerIcono(): string {
+    if (!this.producto) {
+      return '🍽️';
+    }
+
+    switch (this.producto.categoria.toLowerCase()) {
+      case 'desayunos':
+        return '🍳';
+      case 'comidas':
+        return '🍔';
+      case 'bebidas':
+        return '🥤';
+      case 'snacks':
+        return '🍟';
+      case 'postres':
+        return '🍰';
+      default:
+        return '🍽️';
+    }
   }
 
+  agregarAlCarrito() {
+    if (!this.producto || !this.producto.disponible) {
+      return;
+    }
+
+    this.carritoService.agregarProducto(this.producto);
+
+    this.mensajeCarrito =
+      '¡Producto agregado correctamente al carrito!';
+  }
+
+  comprarAhora() {
+    if (!this.producto || !this.producto.disponible) {
+      return;
+    }
+
+    this.carritoService.agregarProducto(this.producto);
+
+    this.router.navigateByUrl('/carrito');
+  }
+
+  volverInicio() {
+    this.router.navigateByUrl('/home');
+  }
 }

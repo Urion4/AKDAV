@@ -2,11 +2,11 @@
 <!-- MENÚ LATERAL -->
 <ion-menu contentId="main-content" type="overlay">
 
-  <!-- CABECERA DEL MENÚ -->
   <ion-header>
     <ion-toolbar class="menu-header">
 
       <div class="menu-logo">
+
         <div class="menu-logo-circle">
           <ion-icon name="restaurant-outline"></ion-icon>
         </div>
@@ -15,163 +15,107 @@
           <h2>AKDAV</h2>
           <p>Tu comida favorita</p>
         </div>
+
       </div>
 
     </ion-toolbar>
   </ion-header>
-
 
   <!-- OPCIONES -->
   <ion-content class="menu-content">
 
     <ion-list lines="none">
 
-      <!-- INICIO -->
       <ion-menu-toggle>
-        <ion-item
-          button
-          routerLink="/home"
-          class="menu-item active">
+        <ion-item button routerLink="/home" class="menu-item active">
 
-          <ion-icon
-            name="home-outline"
-            slot="start">
-          </ion-icon>
+          <ion-icon name="home-outline" slot="start"></ion-icon>
 
-          <ion-label>
-            Inicio
-          </ion-label>
+          <ion-label>Inicio</ion-label>
 
         </ion-item>
       </ion-menu-toggle>
 
-
-      <!-- MENÚ -->
       <ion-menu-toggle>
-        <ion-item
-          button
-          class="menu-item">
+        <ion-item button class="menu-item">
 
-          <ion-icon
-            name="restaurant-outline"
-            slot="start">
-          </ion-icon>
+          <ion-icon name="restaurant-outline" slot="start"></ion-icon>
 
-          <ion-label>
-            Menú
-          </ion-label>
+          <ion-label>Menú</ion-label>
 
         </ion-item>
       </ion-menu-toggle>
 
-
-      <!-- CARRITO -->
       <ion-menu-toggle>
-        <ion-item
-          button
-          (click)="carrito()"
-          class="menu-item">
+        <ion-item button (click)="carrito()" class="menu-item">
 
-          <ion-icon
-            name="cart-outline"
-            slot="start">
-          </ion-icon>
+          <ion-icon name="cart-outline" slot="start"></ion-icon>
 
-          <ion-label>
-            Mi carrito
-          </ion-label>
+          <ion-label>Mi carrito</ion-label>
 
         </ion-item>
       </ion-menu-toggle>
 
-
-      <!-- PEDIDOS -->
       <ion-menu-toggle>
-        <ion-item
-          button
-          (click)="mispedidos()"
-          class="menu-item">
+        <ion-item button (click)="mispedidos()" class="menu-item">
 
+          <ion-icon name="receipt-outline" slot="start"></ion-icon>
 
-          <ion-icon
-            name="receipt-outline"
-            slot="start">
-          </ion-icon>
-
-          <ion-label>
-            Mis pedidos
-          </ion-label>
+          <ion-label>Mis pedidos</ion-label>
 
         </ion-item>
       </ion-menu-toggle>
+      <!-- OPCIÓN EXCLUSIVA DEL ADMINISTRADOR -->
+<ion-menu-toggle *ngIf="esAdministradorCafeteria">
 
+  <ion-item
+    button
+    (click)="administrarPedidos()"
+    class="menu-item">
 
-      <!-- SEPARADOR -->
+    <ion-icon name="restaurant-outline" slot="start"></ion-icon>
+
+    <ion-label>Administrar pedidos</ion-label>
+
+  </ion-item>
+
+</ion-menu-toggle>
+
       <div class="menu-separator"></div>
 
-
-      <!-- PERFIL -->
       <ion-menu-toggle>
-        <ion-item
-          button
-          (click)="perfil()"
-          class="menu-item">
+        <ion-item button (click)="perfil()" class="menu-item">
 
-          <ion-icon
-            name="person-outline"
-            slot="start">
-          </ion-icon>
+          <ion-icon name="person-outline" slot="start"></ion-icon>
 
-          <ion-label>
-            Mi perfil
-          </ion-label>
+          <ion-label>Mi perfil</ion-label>
 
         </ion-item>
       </ion-menu-toggle>
 
-
-      <!-- CONFIGURACIÓN -->
       <ion-menu-toggle>
-        <ion-item
-          button
-          (click)="configuracion()"
-          class="menu-item">
+        <ion-item button (click)="configuracion()" class="menu-item">
 
-          <ion-icon
-            name="settings-outline"
-            slot="start">
-          </ion-icon>
+          <ion-icon name="settings-outline" slot="start"></ion-icon>
 
-          <ion-label>
-            Configuración
-          </ion-label>
+          <ion-label>Configuración</ion-label>
 
         </ion-item>
       </ion-menu-toggle>
 
     </ion-list>
 
-
     <!-- CERRAR SESIÓN -->
     <div class="logout-container">
 
       <ion-menu-toggle>
+        <ion-item button (click)="cerrarSesion()" class="menu-item logout">
 
-        <ion-item
-          button
-          class="menu-item logout">
+          <ion-icon name="log-out-outline" slot="start"></ion-icon>
 
-          <ion-icon
-            name="log-out-outline"
-            slot="start">
-          </ion-icon>
-
-          <ion-label (click)="cerrarSesion()">
-            Cerrar sesión
-          </ion-label>
+          <ion-label>Cerrar sesión</ion-label>
 
         </ion-item>
-
       </ion-menu-toggle>
 
     </div>
@@ -189,28 +133,21 @@
 
     <ion-toolbar class="main-toolbar">
 
-      <!-- BOTÓN MENÚ -->
       <ion-buttons slot="start">
-
         <ion-menu-button></ion-menu-button>
-
       </ion-buttons>
 
+      <ion-title>AKDAV</ion-title>
 
-      <!-- TÍTULO -->
-      <ion-title>
-        AKDAV
-      </ion-title>
-
-
-      <!-- CARRITO -->
       <ion-buttons slot="end">
 
         <ion-button (click)="carrito()">
+
           <ion-icon
             slot="icon-only"
             name="cart-outline">
           </ion-icon>
+
         </ion-button>
 
       </ion-buttons>
@@ -224,7 +161,6 @@
   <ion-content [fullscreen]="true" class="home-content">
 
     <div class="home-container">
-
 
       <!-- SALUDO -->
       <section class="welcome-section">
@@ -248,8 +184,10 @@
       <div class="search-container">
 
         <ion-searchbar
+          [(ngModel)]="textoBusqueda"
           placeholder="Buscar alimentos..."
-          animated="true">
+          animated="true"
+          debounce="200">
         </ion-searchbar>
 
       </div>
@@ -258,253 +196,153 @@
       <!-- CATEGORÍAS -->
       <section class="categories-section">
 
-        <h2>
-          Categorías
-        </h2>
+        <h2>Categorías</h2>
 
         <div class="categories">
 
-          <div class="category-card">
+          <button
+            type="button"
+            *ngFor="let categoria of categorias"
+            class="category-card"
+            [class.selected]="categoriaSeleccionada === categoria.nombre"
+            (click)="seleccionarCategoria(categoria.nombre)">
 
             <div class="category-icon">
-              🍳
+              {{ categoria.icono }}
             </div>
 
             <span>
-              Desayunos
+              {{ categoria.nombre }}
             </span>
 
-          </div>
-
-
-          <div class="category-card">
-
-            <div class="category-icon">
-              🍔
-            </div>
-
-            <span>
-              Comida
-            </span>
-
-          </div>
-
-
-          <div class="category-card">
-
-            <div class="category-icon">
-              🥤
-            </div>
-
-            <span>
-              Bebidas
-            </span>
-
-          </div>
-
-
-          <div class="category-card">
-
-            <div class="category-icon">
-              🍰
-            </div>
-
-            <span>
-              Snacks
-            </span>
-
-          </div>
+          </button>
 
         </div>
 
       </section>
 
 
-      <!-- PRODUCTOS POPULARES -->
+      <!-- PRODUCTOS -->
       <section class="products-section">
 
         <div class="section-title">
 
-          <h2>
-            Populares
-          </h2>
+          <h2>Productos disponibles</h2>
 
-          <button>
+          <button type="button" (click)="mostrarTodos()">
             Ver todos
           </button>
 
         </div>
 
 
-        <!-- PRODUCTO 1 -->
-        <div class="products-grid">
+        <!-- CARGANDO -->
+        <div class="catalog-message" *ngIf="cargando">
 
-          <ion-card class="food-card">
+          <ion-spinner name="crescent"></ion-spinner>
 
-            <div class="food-image">
-              🍔
-            </div>
-
-            <ion-card-content>
-
-              <h3>
-                Hamburguesa clásica
-              </h3>
-
-              <p>
-                Carne, queso, lechuga y tomate.
-              </p>
-
-              <div class="food-bottom">
-
-                <strong>
-                  $45.00
-                </strong>
-
-                <ion-button
-                  size="small"
-                  class="add-button">
-
-                  <ion-icon
-                    slot="icon-only"
-                    name="add-outline">
-                  </ion-icon>
-
-                </ion-button>
-
-              </div>
-
-            </ion-card-content>
-
-          </ion-card>
-
-
-          <!-- PRODUCTO 2 -->
-
-          <ion-card class="food-card">
-
-            <div class="food-image">
-              🌮
-            </div>
-
-            <ion-card-content>
-
-              <h3>
-                Tacos
-              </h3>
-
-              <p>
-                Tacos preparados al momento.
-              </p>
-
-              <div class="food-bottom">
-
-                <strong>
-                  $35.00
-                </strong>
-
-                <ion-button
-                  size="small"
-                  class="add-button">
-
-                  <ion-icon
-                    slot="icon-only"
-                    name="add-outline">
-                  </ion-icon>
-
-                </ion-button>
-
-              </div>
-
-            </ion-card-content>
-
-          </ion-card>
-
-
-          <!-- PRODUCTO 3 -->
-
-          <ion-card class="food-card">
-
-            <div class="food-image">
-              🥪
-            </div>
-
-            <ion-card-content>
-
-              <h3>
-                Sándwich
-              </h3>
-
-              <p>
-                Jamón, queso y vegetales.
-              </p>
-
-              <div class="food-bottom">
-
-                <strong>
-                  $30.00
-                </strong>
-
-                <ion-button
-                  size="small"
-                  class="add-button">
-
-                  <ion-icon
-                    slot="icon-only"
-                    name="add-outline">
-                  </ion-icon>
-
-                </ion-button>
-
-              </div>
-
-            </ion-card-content>
-
-          </ion-card>
-
-
-          <!-- PRODUCTO 4 -->
-
-          <ion-card class="food-card">
-
-            <div class="food-image">
-              🥤
-            </div>
-
-            <ion-card-content>
-
-              <h3>
-                Jugo natural
-              </h3>
-
-              <p>
-                Jugo fresco del día.
-              </p>
-
-              <div class="food-bottom">
-
-                <strong>
-                  $20.00
-                </strong>
-
-                <ion-button
-                  size="small"
-                  class="add-button">
-
-                  <ion-icon
-                    slot="icon-only"
-                    name="add-outline">
-                  </ion-icon>
-
-                </ion-button>
-
-              </div>
-
-            </ion-card-content>
-
-          </ion-card>
+          <p>Cargando productos...</p>
 
         </div>
+
+
+        <!-- ERROR -->
+        <div class="catalog-message error-message" *ngIf="errorCarga">
+
+          <ion-icon name="restaurant-outline"></ion-icon>
+
+          <h3>No pudimos cargar los productos</h3>
+
+          <p>
+            Comprueba que el servidor de AKDAV esté funcionando.
+          </p>
+
+          <ion-button
+            size="small"
+            class="retry-button"
+            (click)="cargarProductos()">
+
+            Reintentar
+
+          </ion-button>
+
+        </div>
+
+
+        <!-- CATÁLOGO -->
+        <ng-container *ngIf="!cargando && !errorCarga">
+
+          <div class="products-grid" *ngIf="productosFiltrados.length > 0">
+
+            <ion-card
+             class="food-card"
+             button="true"
+             *ngFor="let producto of productosFiltrados"
+            (click)="verDetalles(producto)">
+
+              <div class="food-image">
+
+                {{ obtenerIconoCategoria(producto.categoria) }}
+
+              </div>
+
+              <ion-card-content>
+
+                <h3>
+                  {{ producto.nombre }}
+                </h3>
+
+                <p>
+                  {{ producto.descripcion || 'Producto disponible en cafetería.' }}
+                </p>
+
+                <div class="food-category">
+                  {{ producto.categoria }}
+                </div>
+
+                <div class="food-cafeteria">
+                  {{ producto.cafeteria }}
+                </div>
+
+                <div class="food-bottom">
+
+                  <strong>
+                    ${{ producto.precio | number:'1.2-2' }}
+                  </strong>
+
+                </div>
+
+              </ion-card-content>
+
+            </ion-card>
+
+          </div>
+
+
+          <!-- SIN RESULTADOS -->
+          <div class="catalog-message" *ngIf="productosFiltrados.length === 0">
+
+            <div class="empty-icon">🔎</div>
+
+            <h3>No encontramos productos</h3>
+
+            <p>
+              Intenta buscar con otro nombre o seleccionar otra categoría.
+            </p>
+
+            <ion-button
+              fill="outline"
+              size="small"
+              class="retry-button"
+              (click)="mostrarTodos()">
+
+              Mostrar todos
+
+            </ion-button>
+
+          </div>
+
+        </ng-container>
 
       </section>
 

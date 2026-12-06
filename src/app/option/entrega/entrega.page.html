@@ -1,23 +1,23 @@
 
 <ion-content [fullscreen]="true" class="delivery-content">
 
-  <div class="delivery-container">
+  <div class="delivery-container" *ngIf="pedido">
 
     <!-- Encabezado -->
     <div class="top-label">
-      ENTREGA FINALIZADA
+      INFORMACIÓN DE RECOGIDA
     </div>
 
     <!-- Navegación -->
     <div class="navbar">
 
-      <button class="back-button">
+      <button class="back-button" (click)="volverAtras()">
         <ion-icon name="arrow-back-outline"></ion-icon>
       </button>
 
-      <h2>Entrega finalizada</h2>
+      <h2>Mi entrega</h2>
 
-      <button class="cart-icon">
+      <button class="cart-icon" (click)="irAlCarrito()">
         <ion-icon name="cart-outline"></ion-icon>
       </button>
 
@@ -30,9 +30,9 @@
         <ion-icon name="checkmark-outline"></ion-icon>
       </div>
 
-      <h1>¡Buen provecho, Andrea!</h1>
+      <h1>¡Pedido registrado!</h1>
 
-      <p>Alimentos entregados y efectivo recibido.</p>
+      <p>Tu pedido está registrado. Ya puedes consultar dónde recogerlo.</p>
 
     </div>
 
@@ -50,24 +50,30 @@
       <!-- Número de pedido -->
       <div class="receipt-heading">
 
-        <span>RESUMEN DE ENTREGA · DEMO</span>
+        <span>COMPROBANTE DE PEDIDO</span>
 
-        <h2>AKD-00127</h2>
+        <h2>{{ folio }}</h2>
 
       </div>
 
       <!-- Estado -->
       <div class="delivery-status">
 
-        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <ion-icon name="time-outline"></ion-icon>
 
-        Entregado · 10:45 (ejemplo)
+        {{ pedido.estado }}
 
       </div>
 
-      <!-- Cliente -->
+      <!-- Información del pedido -->
       <div class="customer-info">
-        Andrea López · Edificio B / Salón 204
+
+        <p><strong>Fecha:</strong> {{ fecha }}</p>
+
+        <p><strong>Cafetería:</strong> {{ cafeteria }}</p>
+
+        <p><strong>Modalidad:</strong> Recoger en cafetería</p>
+
       </div>
 
       <div class="divider"></div>
@@ -75,22 +81,23 @@
       <!-- Productos -->
       <div class="products-list">
 
-        <div class="product-row">
-          <span>1 x Hamburguesa clásica</span>
-          <strong>$45.00</strong>
+        <h3>Productos solicitados</h3>
+
+        <div
+          class="product-row"
+          *ngFor="let producto of pedido.productos"
+        >
+
+          <span>
+            {{ producto.cantidad }} x {{ producto.nombre }}
+          </span>
+
+          <strong>
+            {{ producto.subtotal | currency:'MXN':'symbol':'1.2-2' }}
+          </strong>
+
         </div>
 
-        <div class="product-row">
-          <span>1 x Tacos</span>
-          <strong>$35.00</strong>
-        </div>
-
-      </div>
-
-      <!-- Servicio -->
-      <div class="product-row service-row">
-        <span>Cargo de servicio</span>
-        <strong>$0.00</strong>
       </div>
 
       <div class="divider"></div>
@@ -100,62 +107,41 @@
 
         <span>Total</span>
 
-        <strong>$80.00</strong>
+        <strong>
+          {{ pedido.total | currency:'MXN':'symbol':'1.2-2' }}
+        </strong>
 
       </div>
 
-      <!-- Pago -->
-      <div class="payment-details">
+      <!-- Lugar de recogida -->
+      <div class="pickup-info">
 
-        <div class="payment-row">
-          <span>Efectivo recibido</span>
-          <strong>$100.00</strong>
+        <ion-icon name="storefront-outline"></ion-icon>
+
+        <div>
+          <strong>¿Dónde recoger tu pedido?</strong>
+
+          <p>
+            Acude directamente a {{ cafeteria }} para recoger tus alimentos.
+          </p>
         </div>
-
-        <div class="payment-row">
-          <span>Cambio devuelto</span>
-          <strong>$20.00</strong>
-        </div>
-
-        <div class="payment-row">
-          <span>Saldo pendiente</span>
-          <strong class="pending-value">$0.00</strong>
-        </div>
-
-      </div>
-
-      <!-- Pago completado -->
-      <div class="payment-complete">
-
-        <ion-icon name="checkmark-circle"></ion-icon>
-
-        EFECTIVO RECIBIDO · COBRO COMPLETO
 
       </div>
 
       <!-- Nota -->
       <div class="receipt-note">
-        Maquetado ilustrativo. No acredita una entrega ni un pago reales.
+        Conserva tu folio y preséntalo al recoger tu pedido.
       </div>
 
     </div>
 
-    <!-- Opinión -->
-    <button class="review-button">
-      Opinar sobre mi entrega
-    </button>
-
-    <p class="review-caption">
-      Encuesta opcional · Tu opinión cuenta.
-    </p>
-
     <!-- Historial -->
-    <button class="history-button">
-      Ver historial de pedidos
+    <button class="history-button" (click)="verHistorial()">
+      Ver mis pedidos
     </button>
 
     <!-- Inicio -->
-    <button class="home-button">
+    <button class="home-button" (click)="volverInicio()">
       Volver al inicio
     </button>
 

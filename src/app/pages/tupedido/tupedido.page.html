@@ -8,7 +8,6 @@
       PEDIDO / NÚMERO DE ENTREGA
     </div>
 
-
     <!-- Navegación -->
     <div class="navbar">
 
@@ -28,13 +27,21 @@
     <div class="confirmation">
 
       <div class="success-icon">
-        <ion-icon name="checkmark-outline"></ion-icon>
+        <ion-icon
+          [name]="pedidoConfirmado ? 'checkmark-outline' : 'receipt-outline'">
+        </ion-icon>
       </div>
 
-      <h1>¡Pedido generado!</h1>
+      <h1>
+        {{ pedidoConfirmado ? '¡Pedido generado!' : 'Revisa tu pedido' }}
+      </h1>
 
       <p>
-        Conserva este número para recibir tu comida.
+        {{
+          pedidoConfirmado
+            ? 'Tu pedido fue registrado correctamente.'
+            : 'Verifica tus productos antes de confirmar.'
+        }}
       </p>
 
     </div>
@@ -46,14 +53,23 @@
 
         <span>NÚMERO DE PEDIDO / ENTREGA</span>
 
-        <h2>{{ numeroPedido }}</h2>
+        <h2 *ngIf="pedidoConfirmado">
+          {{ numeroPedido }}
+        </h2>
+
+        <p *ngIf="!pedidoConfirmado">
+          Se generará al confirmar tu pedido.
+        </p>
 
       </div>
 
-      <!-- Estado del pedido -->
-      <div class="order-status">
+      <!-- Estado -->
+      <div class="order-status" *ngIf="pedidoConfirmado">
+
         <ion-icon name="checkmark-circle-outline"></ion-icon>
-        Pedido recibido por cocina
+
+        Pedido registrado: {{ estadoPedido }}
+
       </div>
 
       <div class="card-divider"></div>
@@ -61,15 +77,15 @@
       <!-- Productos -->
       <div class="order-products">
 
-        <div class="order-product"
-             *ngFor="let producto of productos">
+        <div class="order-product" *ngFor="let producto of productos">
 
           <span>
             {{ producto.cantidad }} x {{ producto.nombre }}
           </span>
 
           <strong>
-            {{ producto.precio * producto.cantidad | currency:'MXN':'symbol':'1.2-2' }}
+            {{ producto.precio * producto.cantidad |
+              currency:'MXN':'symbol':'1.2-2' }}
           </strong>
 
         </div>
@@ -95,8 +111,7 @@
         <strong>{{ nombreCliente }} · {{ ubicacion }}</strong>
 
         <p>
-          {{ tipoEntrega }} · Entrega estimada:
-          {{ horaEntrega }}
+          {{ tipoEntrega }} · Entrega estimada: {{ horaEntrega }}
         </p>
 
         <p>
@@ -118,7 +133,7 @@
 
         <p>
           Total: {{ total | currency:'MXN':'symbol':'1.2-2' }}.
-          Pagarás con $100.00; cambio previsto $20.00.
+          El pago se realizará al recibir el pedido.
           Aún no se ha recibido el dinero.
         </p>
 
@@ -126,22 +141,49 @@
 
     </div>
 
-    <!-- Botón seguimiento -->
-    <button class="tracking-button"
-            (click)="seguirPedido()">
+    <!-- Mensaje de error -->
+    <div class="payment-notice" *ngIf="mensajeError">
 
-      Seguir mi pedido
+      <ion-icon name="alert-circle-outline"></ion-icon>
+
+      <div>
+        <strong>NO SE PUDO REGISTRAR EL PEDIDO</strong>
+        <p>{{ mensajeError }}</p>
+      </div>
+
+    </div>
+
+    <!-- Botón confirmar -->
+    <button
+      *ngIf="!pedidoConfirmado"
+      class="tracking-button"
+      (click)="confirmarPedido()"
+      [disabled]="procesando">
+
+      {{ procesando ? 'Registrando pedido...' : 'Confirmar pedido' }}
+
+      <ion-icon
+        *ngIf="!procesando"
+        name="arrow-forward-outline">
+      </ion-icon>
+
+    </button>
+
+    <!-- Botón seguimiento -->
+    <button
+      *ngIf="pedidoConfirmado"
+      class="tracking-button"
+      (click)="seguirPedido()">
+
+      Ver mis pedidos
 
       <ion-icon name="arrow-forward-outline"></ion-icon>
 
     </button>
 
     <!-- Botón inicio -->
-    <button class="home-button"
-            (click)="volverInicio()">
-
+    <button class="home-button" (click)="volverInicio()">
       Volver al inicio
-
     </button>
 
   </div>

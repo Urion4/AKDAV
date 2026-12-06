@@ -54,4 +54,12 @@ export const routes: Routes = [
     path: 'entrega',
     loadComponent: () => import('./option/entrega/entrega.page').then( m => m.EntregaPage)
   },
+  {
+    path: 'opiniones',
+    loadComponent: () => import('./option/opiniones/opiniones.page').then( m => m.OpinionesPage)
+  },
+  {
+    path: 'admin-pedidos',
+    loadComponent: () => import('./option/admin-pedidos/admin-pedidos.page').then( m => m.AdminPedidosPage)
+  },
 ];

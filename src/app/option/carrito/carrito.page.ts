@@ -1,170 +1,145 @@
-
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {  AlertController } from '@ionic/angular';
-import { IonIcon,IonContent } from '@ionic/angular';
+import {
+  IonContent,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonButtons,
+  IonBackButton,
+  IonButton,
+  IonIcon,
+  IonCard,
+  IonCardContent
+} from '@ionic/angular';
 
-interface Producto {
-  id: number;
-  nombre: string;
-  precio: number;
-  cantidad: number;
-  imagen: string;
-}
+import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { addIcons } from 'ionicons';
+
+import {
+  cartOutline,
+  addOutline,
+  removeOutline,
+  trashOutline,
+  restaurantOutline,
+  arrowForwardOutline
+} from 'ionicons/icons';
+
+import {
+  CarritoService,
+  ProductoCarrito
+} from '../../Services/carrito.service';
+
+addIcons({
+  cartOutline,
+  addOutline,
+  removeOutline,
+  trashOutline,
+  restaurantOutline,
+  arrowForwardOutline
+});
 
 @Component({
   selector: 'app-carrito',
+  standalone: true,
   templateUrl: './carrito.page.html',
   styleUrls: ['./carrito.page.scss'],
-  standalone: true,
   imports: [
-    CommonModule,IonContent,IonIcon 
+    CommonModule,
+    IonContent,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonButtons,
+    IonBackButton,
+    IonButton,
+    IonIcon,
+    IonCard,
+    IonCardContent
   ]
 })
+export class CarritoPage implements OnInit, OnDestroy {
 
-export class CarritoPage {
+  productos: ProductoCarrito[] = [];
 
-  productos: Producto[] = [
-
-    {
-      id: 1,
-      nombre: 'Hamburguesa clásica',
-      precio: 45,
-      cantidad: 1,
-      imagen: 'assets/img/hamburguesa.png'
-    },
-
-    {
-      id: 2,
-      nombre: 'Tacos',
-      precio: 35,
-      cantidad: 1,
-      imagen: 'assets/img/tacos.png'
-    }
-
-  ];
-
-  cargoServicio: number = 0;
+  private carritoSubscription?: Subscription;
 
   constructor(
-    private alertController: AlertController
-  ) {}
+    private carritoService: CarritoService,
+    private router: Router
+  ) {
+      addIcons({cartOutline,restaurantOutline,trashOutline,removeOutline,addOutline,arrowForwardOutline});}
 
-  // Calcular subtotal
+  ngOnInit(): void {
+    this.carritoSubscription =
+      this.carritoService.productos$.subscribe(productos => {
+        this.productos = productos;
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.carritoSubscription?.unsubscribe();
+  }
+
+  get cantidadTotal(): number {
+    return this.carritoService.obtenerCantidadTotal();
+  }
+
   get subtotal(): number {
+    return this.carritoService.obtenerTotal();
+  }
 
-    return this.productos.reduce(
-      (total, producto) =>
-        total + producto.precio * producto.cantidad,
-      0
+  aumentarCantidad(producto: ProductoCarrito): void {
+    this.carritoService.actualizarCantidad(
+      producto.productoID,
+      producto.cantidad + 1
     );
-
   }
 
-  // Calcular total
-  get total(): number {
-
-    return this.subtotal + this.cargoServicio;
-
-  }
-
-  // Aumentar cantidad
-  aumentar(producto: Producto) {
-
-    producto.cantidad++;
-
-  }
-
-  // Disminuir cantidad
-  disminuir(producto: Producto) {
-
+  disminuirCantidad(producto: ProductoCarrito): void {
     if (producto.cantidad > 1) {
+      this.carritoService.actualizarCantidad(
+        producto.productoID,
+        producto.cantidad - 1
+      );
+    }
+  }
 
-      producto.cantidad--;
+  eliminarProducto(productoID: number): void {
+    this.carritoService.eliminarProducto(productoID);
+  }
 
-    } else {
+  vaciarCarrito(): void {
+    this.carritoService.vaciarCarrito();
+  }
 
-      this.eliminarProducto(producto.id);
+  obtenerIconoCategoria(categoria: string): string {
+    switch (categoria.toLowerCase()) {
+      case 'desayunos':
+        return '🍳';
+      case 'comidas':
+        return '🍔';
+      case 'bebidas':
+        return '🥤';
+      case 'snacks':
+        return '🍟';
+      case 'postres':
+        return '🍰';
+      default:
+        return '🍽️';
+    }
+  }
 
+  volverInicio(): void {
+    this.router.navigateByUrl('/home');
+  }
+
+  continuarPedido(): void {
+    if (this.productos.length === 0) {
+      return;
     }
 
+    this.router.navigateByUrl('/tupedido');
   }
-
-  // Eliminar producto
-  eliminarProducto(id: number) {
-
-    this.productos = this.productos.filter(
-      producto => producto.id !== id
-    );
-
-  }
-
-  // Agregar alimentos
-  async agregarAlimento() {
-
-    const alerta = await this.alertController.create({
-
-      header: 'Agregar alimentos',
-
-      message: 'Regresa al menú para seleccionar más alimentos.',
-
-      buttons: [
-        {
-          text: 'Aceptar',
-          role: 'confirm'
-        }
-      ],
-
-      cssClass: 'alerta-personalizada'
-
-    });
-
-    await alerta.present();
-
-  }
-
-  // Confirmar pedido
-  async confirmarPedido() {
-
-    const alerta = await this.alertController.create({
-
-      header: 'Confirmar pedido',
-
-      message: `El total de tu compra es de $${this.total.toFixed(2)} MXN. ¿Deseas continuar?`,
-
-      buttons: [
-
-        {
-          text: 'Cancelar',
-          role: 'cancel'
-        },
-
-        {
-          text: 'Confirmar',
-
-          handler: () => {
-
-            console.log('Pedido confirmado');
-
-          }
-
-        }
-
-      ],
-
-      cssClass: 'alerta-personalizada'
-
-    });
-
-    await alerta.present();
-
-  }
-
-  // Regresar
-  volver() {
-
-    window.history.back();
-
-  }
-
 }

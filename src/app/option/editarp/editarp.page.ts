@@ -1,16 +1,39 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ToastController } from '@ionic/angular';
-import { Router } from '@angular/router';
-import { IonToggle } from '@ionic/angular';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardTitle,
+  IonSelect,
+  IonSelectOption,
+  IonItem,
+  IonLabel,
+  IonIcon,
+  IonSpinner,
+  ToastController,
+  IonBadge
+} from '@ionic/angular';
+
 import { addIcons } from 'ionicons';
-import { IonContent ,IonIcon} from '@ionic/angular';
 import {
   arrowBackOutline,
-  cartOutline,
-  alertCircleOutline
+  saveOutline,
+  receiptOutline
 } from 'ionicons/icons';
+
+import {
+  AdminPedidosService,
+  PedidoAdmin
+} from '../../Services/admin-pedidos.service';
 
 @Component({
   selector: 'app-editarp',
@@ -19,104 +42,183 @@ import {
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
-    IonToggle,
     IonContent,
-    IonIcon
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    IonButton,
+    IonCard,
+    IonCardContent,
+    IonCardHeader,
+    IonCardTitle,
+    IonSelect,
+    IonSelectOption,
+    IonItem,
+    IonLabel,
+    IonIcon,
+    IonSpinner,
+    FormsModule,
+    IonBadge
   ]
 })
-export class EditarpPage {
+export class EditarpPage implements OnInit {
 
-  nombre: string = 'Hamburguesa clásica';
+  pedidoID: number | null = null;
 
-  precio: number = 45;
+  pedido: PedidoAdmin | null = null;
 
-  categoria: string = 'Comida';
+  estadoSeleccionado = '';
 
-  descripcion: string =
-    'Carne, queso, lechuga y tomate. Preparada al momento para tu descanso.';
+  estadosDisponibles = [
+    'Pendiente',
+    'Aceptado',
+    'En preparación',
+    'Listo para recoger'
+  ];
 
-  stock: number = -2;
-
-  noDisponible: boolean = true;
+  cargando = false;
+  guardando = false;
+  error = '';
 
   constructor(
+    private route: ActivatedRoute,
     private router: Router,
-    private toastController: ToastController
+    private adminPedidosService: AdminPedidosService,
+    private toastController: ToastController,
+    private cdr: ChangeDetectorRef
   ) {
     addIcons({
       arrowBackOutline,
-      cartOutline,
-      alertCircleOutline
+      saveOutline,
+      receiptOutline
     });
   }
 
-stockValido(): boolean {
-  return (
-    this.stock !== null &&
-    this.stock !== undefined &&
-    Number.isFinite(Number(this.stock)) &&
-    Number.isInteger(Number(this.stock)) &&
-    Number(this.stock) >= 0
-  );
-}
+  ngOnInit() {
+    this.route.queryParams.subscribe(params => {
 
-formularioValido(): boolean {
-  return (
-    this.nombre.trim().length > 0 &&
-    this.categoria.trim().length > 0 &&
-    Number(this.precio) > 0 &&
-    this.stockValido()
-  );
-}
+      const id = Number(params['pedidoID']);
 
-  async guardar() {
+      if (!id || !Number.isInteger(id)) {
+        this.error = 'No se recibió un número de pedido válido.';
+        return;
+      }
 
-    if (!this.formularioValido()) {
+      this.pedidoID = id;
+      this.cargarPedido();
+    });
+  }
+
+  // CONSULTAR INFORMACIÓN DEL PEDIDO
+  cargarPedido() {
+
+    if (this.pedidoID === null) {
       return;
     }
 
-    const productoActualizado = {
+    this.cargando = true;
+    this.error = '';
 
-      nombre: this.nombre,
+    this.adminPedidosService.obtenerPedido(this.pedidoID)
+      .subscribe({
 
-      precio: this.precio,
+        next: (respuesta) => {
+  console.log('Pedido recibido:', respuesta);
 
-      categoria: this.categoria,
+  this.pedido = respuesta;
+  this.estadoSeleccionado = respuesta.estado;
+  this.cargando = false;
 
-      descripcion: this.descripcion,
+  this.cdr.detectChanges();
+},
 
-      stock: this.stock,
+        error: (error) => {
+  console.error('Error al consultar pedido:', error);
 
-      disponible:
-        !this.noDisponible && this.stock > 0
+  this.error = error.error?.mensaje ||
+    'No fue posible cargar la información del pedido.';
 
-    };
+  this.cargando = false;
 
-    console.log(
-      'Producto actualizado:',
-      productoActualizado
-    );
+  this.cdr.detectChanges();
+}
+
+      });
+  }
+
+  // GUARDAR CAMBIO DE ESTADO
+  guardarCambios() {
+
+    if (this.pedidoID === null || !this.estadoSeleccionado) {
+      this.mostrarMensaje('Selecciona un estado válido.');
+      return;
+    }
+
+    if (!this.pedido || this.estadoSeleccionado === this.pedido.estado) {
+      this.mostrarMensaje('No hay cambios para guardar.');
+      return;
+    }
+
+    this.guardando = true;
+
+    this.adminPedidosService.actualizarEstado(
+      this.pedidoID,
+      this.estadoSeleccionado
+    ).subscribe({
+
+      next: (respuesta) => {
+
+        if (this.pedido) {
+          this.pedido.estado = respuesta.estado;
+        }
+
+        this.estadoSeleccionado = respuesta.estado;
+        this.guardando = false;
+
+        this.mostrarMensaje('Estado actualizado correctamente.');
+
+      },
+
+      error: (error) => {
+
+        console.error('Error al actualizar estado:', error);
+
+        this.guardando = false;
+
+        this.mostrarMensaje(
+          error.error?.mensaje ||
+          'No se pudo actualizar el estado del pedido.'
+        );
+
+      }
+
+    });
+  }
+
+  // FORMATEAR FECHA
+  formatearFecha(fecha: string): string {
+
+    return new Date(fecha).toLocaleString('es-MX', {
+      dateStyle: 'short',
+      timeStyle: 'short'
+    });
+
+  }
+
+  // MOSTRAR MENSAJES
+  async mostrarMensaje(mensaje: string) {
 
     const toast = await this.toastController.create({
-
-      message: 'Cambios validados correctamente',
-
-      duration: 2000,
-
-      position: 'bottom',
-
-      color: 'success'
-
+      message: mensaje,
+      duration: 2500,
+      position: 'bottom'
     });
 
     await toast.present();
   }
 
-  volver() {
-    this.router.navigate(['/menu']);
+  regresar() {
+    this.router.navigate(['/admin-pedidos']);
   }
 
 }
-
-

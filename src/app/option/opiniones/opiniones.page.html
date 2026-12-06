@@ -1,0 +1,126 @@
+
+<ion-content [fullscreen]="true" class="opiniones-content">
+
+  <div class="opiniones-container">
+
+    <div class="top-label">
+      AKDAV · TU EXPERIENCIA
+    </div>
+
+    <div class="navbar">
+      <button class="back-button" (click)="volverMisPedidos()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+
+      <h2>Opiniones</h2>
+
+      <div class="navbar-space"></div>
+    </div>
+
+    <div class="opinion-intro">
+      <div class="opinion-icon">
+        <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+      </div>
+
+      <h1>¡Queremos conocer tu opinión!</h1>
+
+      <p>
+        Tu experiencia nos ayuda a mejorar el servicio de AKDAV.
+      </p>
+    </div>
+
+    <div class="pedido-reference" *ngIf="pedido">
+      <span>PEDIDO A CALIFICAR</span>
+      <h3>{{ obtenerFolio() }}</h3>
+    </div>
+
+    <div class="opinion-card" *ngIf="!opinionRegistrada">
+
+      <h2>¿Cómo fue tu experiencia?</h2>
+
+      <p class="rating-description">
+        Selecciona las estrellas para calificar tu pedido.
+      </p>
+
+      <div class="stars-container">
+        <button
+          type="button"
+          *ngFor="let estrella of [1,2,3,4,5]"
+          [class.selected]="estrella <= calificacion"
+          (click)="seleccionarCalificacion(estrella)"
+          [attr.aria-label]="'Calificar con ' + estrella + ' estrellas'"
+        >
+          <ion-icon
+            [name]="estrella <= calificacion ? 'star' : 'star-outline'"
+          ></ion-icon>
+        </button>
+      </div>
+
+      <p class="rating-text" *ngIf="calificacion === 1">Muy mala</p>
+      <p class="rating-text" *ngIf="calificacion === 2">Mala</p>
+      <p class="rating-text" *ngIf="calificacion === 3">Regular</p>
+      <p class="rating-text" *ngIf="calificacion === 4">Buena</p>
+      <p class="rating-text" *ngIf="calificacion === 5">¡Excelente!</p>
+
+      <div class="comment-section">
+        <label>Cuéntanos más sobre tu experiencia</label>
+
+        <ion-textarea
+          [(ngModel)]="comentario"
+          placeholder="Escribe aquí tu opinión..."
+          [autoGrow]="true"
+          rows="5"
+          maxlength="1000"
+        ></ion-textarea>
+
+        <span class="character-count">
+          {{ comentario.length }}/1000
+        </span>
+      </div>
+
+      <div class="error-message" *ngIf="mensajeError">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        {{ mensajeError }}
+      </div>
+
+      <button
+        class="submit-button"
+        (click)="enviarOpinion()"
+        [disabled]="enviando || !pedido"
+      >
+        <ion-spinner *ngIf="enviando" name="crescent"></ion-spinner>
+
+        <span *ngIf="!enviando">Enviar opinión</span>
+        <span *ngIf="enviando">Enviando...</span>
+      </button>
+
+    </div>
+
+    <div class="success-card" *ngIf="opinionRegistrada">
+      <div class="success-icon">
+        <ion-icon name="checkmark-outline"></ion-icon>
+      </div>
+
+      <h2>¡Gracias por tu opinión!</h2>
+
+      <p>{{ mensajeExito }}</p>
+
+      <div class="submitted-stars">
+        <ion-icon
+          *ngFor="let estrella of [1,2,3,4,5]"
+          [name]="estrella <= opinionRegistrada.calificacion ? 'star' : 'star-outline'"
+        ></ion-icon>
+      </div>
+
+      <button class="submit-button" (click)="volverMisPedidos()">
+        Volver a mis pedidos
+      </button>
+    </div>
+
+    <button class="home-button" (click)="volverInicio()">
+      Volver al inicio
+    </button>
+
+  </div>
+
+</ion-content>

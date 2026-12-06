@@ -1,114 +1,116 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class="ion-text-center">
+      Mi perfil
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
 
 <ion-content [fullscreen]="true" class="perfil-content">
 
-  <div class="pantalla-perfil">
+  <div class="perfil-container" *ngIf="usuario">
 
-    <!-- Encabezado superior -->
-    <div class="etiqueta-superior">
-      CUENTA / MI PERFIL
-    </div>
+    <!-- ENCABEZADO DEL PERFIL -->
+    <div class="perfil-header">
 
-    <!-- Barra de navegación -->
-    <div class="navbar">
-      <ion-button fill="clear" class="icono-menu">
-        <ion-icon name="menu-outline"></ion-icon>
-      </ion-button>
-
-      <h1>Mi perfil</h1>
-
-      <ion-button fill="clear" class="icono-carrito">
-        <ion-icon name="cart-outline"></ion-icon>
-      </ion-button>
-    </div>
-
-    <!-- Información del usuario -->
-    <div class="usuario">
-      <div class="avatar">
-        <ion-icon name="person-outline"></ion-icon>
+      <div class="avatar-container">
+        <ion-icon name="person-circle-outline"></ion-icon>
       </div>
 
-      <h2>{{ nombre }}</h2>
-      <p>Alumno · Datos de ejemplo</p>
+      <h2>
+        {{ usuario.nombre }} {{ usuario.apellido }}
+      </h2>
+
+      <p>@{{ usuario.nombreUsuario }}</p>
+
+      <span class="rol-badge">
+        {{ usuario.rol }}
+      </span>
+
     </div>
 
-    <!-- Formulario -->
-    <div class="formulario">
+    <!-- INFORMACIÓN PERSONAL -->
+    <ion-card class="perfil-card">
 
-      <div class="campo">
-        <label>Nombre completo</label>
-        <div class="input-contenedor">
-          <ion-input
-            [(ngModel)]="nombre"
-            placeholder="Nombre completo">
-          </ion-input>
+      <ion-card-content>
+
+        <h3>Información personal</h3>
+
+        <!-- NOMBRE -->
+        <div class="dato-item">
+          <ion-icon name="person-outline"></ion-icon>
+
+          <div>
+            <span>Nombre</span>
+            <p>{{ usuario.nombre }} {{ usuario.apellido }}</p>
+          </div>
         </div>
-      </div>
 
-      <div class="campo">
-        <label>Correo electrónico</label>
-        <div class="input-contenedor correo">
+        <!-- USUARIO -->
+        <div class="dato-item">
+          <ion-icon name="at-outline"></ion-icon>
+
+          <div>
+            <span>Nombre de usuario</span>
+            <p>{{ usuario.nombreUsuario }}</p>
+          </div>
+        </div>
+
+        <!-- CORREO -->
+        <div class="dato-item">
           <ion-icon name="mail-outline"></ion-icon>
 
-          <ion-input
-            [(ngModel)]="correo"
-            type="email"
-            placeholder="Correo electrónico">
-          </ion-input>
-        </div>
-      </div>
-
-      <!-- Destino escolar -->
-      <div class="tarjeta-destino">
-
-        <h3>Destino escolar habitual</h3>
-
-        <div class="fila-destino">
-
-          <div class="campo-destino">
-            <label>Edificio</label>
-            <div class="input-contenedor">
-              <ion-input
-                [(ngModel)]="edificio"
-                placeholder="B">
-              </ion-input>
-            </div>
+          <div>
+            <span>Correo electrónico</span>
+            <p>{{ usuario.correo }}</p>
           </div>
-
-          <div class="campo-destino">
-            <label>Salón</label>
-            <div class="input-contenedor">
-              <ion-input
-                [(ngModel)]="salon"
-                placeholder="204">
-              </ion-input>
-            </div>
-          </div>
-
         </div>
 
-        <p>Puedes cambiarlo al confirmar cada pedido.</p>
+        <!-- MATRÍCULA -->
+        <div class="dato-item">
+          <ion-icon name="school-outline"></ion-icon>
 
-      </div>
+          <div>
+            <span>Matrícula</span>
+            <p>{{ usuario.matricula || 'No registrada' }}</p>
+          </div>
+        </div>
 
-      <!-- Botones -->
-      <ion-button
-        expand="block"
-        class="btn-guardar"
-        (click)="guardarCambios()">
-        Guardar cambios
-      </ion-button>
+        <!-- ROL -->
+        <div class="dato-item">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
 
-      <ion-button
-        expand="block"
-        fill="outline"
-        class="btn-password"
-        (click)="cambiarPassword()">
-        Cambiar contraseña
-      </ion-button>
+          <div>
+            <span>Tipo de usuario</span>
+            <p>{{ usuario.rol }}</p>
+          </div>
+        </div>
 
-    </div>
+      </ion-card-content>
+
+    </ion-card>
+
+    <!-- CERRAR SESIÓN -->
+    <ion-button
+      expand="block"
+      class="logout-button"
+      (click)="cerrarSesion()">
+
+      <ion-icon
+        name="log-out-outline"
+        slot="start">
+      </ion-icon>
+
+      Cerrar sesión
+
+    </ion-button>
 
   </div>
 
 </ion-content>
-

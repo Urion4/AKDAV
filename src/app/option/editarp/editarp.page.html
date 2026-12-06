@@ -1,198 +1,166 @@
 
-<ion-content [fullscreen]="true">
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-button fill="clear" slot="start" (click)="regresar()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </ion-button>
+    <ion-title>Editar pedido</ion-title>
+  </ion-toolbar>
+</ion-header>
 
-  <div class="pagina">
+<ion-content class="editar-content">
 
-    <!-- ENCABEZADO -->
-    <div class="encabezado">
-
-      <div class="regresar" (click)="volver()">
-        <ion-icon name="arrow-back-outline"></ion-icon>
-        <span>Editar producto</span>
-      </div>
-
-      <ion-icon
-        name="cart-outline"
-        class="icono-carrito">
-      </ion-icon>
-
+  <div class="encabezado">
+    <div class="icono-encabezado">
+      <ion-icon name="receipt-outline"></ion-icon>
     </div>
 
-    <!-- SUBTÍTULO -->
-    <p class="subtitulo">
-      Rol administrador · Producto existente · Cambios sin guardar
-    </p>
+    <h1>Administrar pedido</h1>
+    <p>Consulta los detalles y actualiza el estado del pedido.</p>
+  </div>
 
-    <!-- IMAGEN -->
-    <div class="imagen-producto">
-      <span class="emoji-hamburguesa">🍔</span>
-    </div>
+  <!-- CARGANDO -->
+  <div class="estado-carga" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando información del pedido...</p>
+  </div>
 
-    <p class="pie-imagen">
-      Ilustración del catálogo conservada
-    </p>
+  <!-- ERROR -->
+  <div class="mensaje-error" *ngIf="error && !cargando">
+    <p>{{ error }}</p>
 
-    <!-- NOMBRE DEL PRODUCTO -->
-    <div class="campo">
+    <ion-button fill="outline" (click)="cargarPedido()">
+      Reintentar
+    </ion-button>
+  </div>
 
-      <label for="nombre">Nombre del producto</label>
+  <!-- INFORMACIÓN DEL PEDIDO -->
+  <div *ngIf="pedido && !cargando">
 
-      <input
-        id="nombre"
-        type="text"
-        [(ngModel)]="nombre"
-        placeholder="Nombre del producto">
+    <ion-card class="pedido-card">
 
-      <p class="ayuda">
-        Obligatorio · Conserva la identidad del producto.
-      </p>
+      <ion-card-header>
+        <ion-card-title>
+          Pedido #{{ pedido.pedidoID }}
+        </ion-card-title>
+      </ion-card-header>
 
-    </div>
+      <ion-card-content>
 
-    <!-- PRECIO Y CATEGORÍA -->
-    <div class="fila-campos">
+        <div class="dato">
+          <span>Fecha del pedido</span>
+          <strong>{{ formatearFecha(pedido.fechaPedido) }}</strong>
+        </div>
 
-      <div class="campo">
+        <div class="dato">
+          <span>Estado actual</span>
+          <ion-badge color="warning">
+            {{ pedido.estado }}
+          </ion-badge>
+        </div>
 
-        <label for="precio">Precio ($)</label>
+      </ion-card-content>
+    </ion-card>
 
-        <input
-          id="precio"
-          type="number"
-          min="0"
-          step="0.01"
-          [(ngModel)]="precio"
-          placeholder="0.00">
+    <!-- PRODUCTOS -->
+    <ion-card class="pedido-card">
 
-      </div>
+      <ion-card-header>
+        <ion-card-title>
+          Productos solicitados
+        </ion-card-title>
+      </ion-card-header>
 
-      <div class="campo">
+      <ion-card-content>
 
-        <label for="categoria">Categoría</label>
+        <div class="producto"
+          *ngFor="let producto of pedido.productos">
 
-        <select
-          id="categoria"
-          [(ngModel)]="categoria">
+          <div class="producto-info">
+            <strong>{{ producto.nombre }}</strong>
+            <span>Cantidad: {{ producto.cantidad }}</span>
+            <span>
+              Precio unitario:
+              {{ producto.precioUnitario | currency:'MXN':'symbol':'1.2-2' }}
+            </span>
+          </div>
 
-          <option value="Comida">Comida</option>
-          <option value="Bebidas">Bebidas</option>
-          <option value="Postres">Postres</option>
-          <option value="Snacks">Snacks</option>
-
-        </select>
-
-      </div>
-
-    </div>
-
-    <p class="ayuda moneda">
-      Moneda por confirmar.
-    </p>
-
-    <!-- DESCRIPCIÓN -->
-    <div class="campo descripcion-campo">
-
-      <label for="descripcion">Descripción</label>
-
-      <textarea
-        id="descripcion"
-        [(ngModel)]="descripcion"
-        rows="3"
-        placeholder="Descripción e ingredientes del producto">
-      </textarea>
-
-      <p class="ayuda">
-        Consulta y valida ingredientes con la cafetería.
-      </p>
-
-    </div>
-
-    <!-- STOCK -->
-    <div class="stock-card">
-
-      <h3>Stock y disponibilidad</h3>
-
-      <p class="stock-subtitulo">
-        Unidades en stock · Demo
-      </p>
-
-      <input
-        type="number"
-        min="0"
-        step="1"
-        [(ngModel)]="stock"
-        [class.input-error]="!stockValido()"
-        placeholder="Cantidad disponible">
-
-      <!-- ERROR DE STOCK -->
-      <p class="error" *ngIf="!stockValido()">
-        Usa un número entero igual o mayor que 0.
-      </p>
-
-      <!-- DISPONIBILIDAD -->
-      <div class="disponibilidad">
-
-        <div class="texto-disponibilidad">
-
-          <strong>No disponible</strong>
-
-          <p>
-            Activa al reponer stock válido.
-          </p>
+          <strong class="producto-precio">
+            {{ producto.subtotal | currency:'MXN':'symbol':'1.2-2' }}
+          </strong>
 
         </div>
 
-        <ion-toggle
-          [(ngModel)]="noDisponible"
-          color="warning">
-        </ion-toggle>
+        <div class="total-pedido">
+          <span>Total del pedido</span>
 
-      </div>
+          <strong>
+            {{ pedido.total | currency:'MXN':'symbol':'1.2-2' }}
+          </strong>
+        </div>
 
-    </div>
+      </ion-card-content>
+    </ion-card>
 
-    <!-- AVISO DE VALIDACIÓN -->
-    <div class="aviso" *ngIf="!stockValido()">
+    <!-- CAMBIAR ESTADO -->
+    <ion-card class="pedido-card">
 
-      <ion-icon name="alert-circle-outline"></ion-icon>
+      <ion-card-header>
+        <ion-card-title>
+          Actualizar estado
+        </ion-card-title>
+      </ion-card-header>
 
-      <p>
-        Corrige el stock para guardar.
-        El valor publicado sigue en 0 unidades
-        y el producto permanece agotado.
-      </p>
+      <ion-card-content>
 
-    </div>
+        <p class="descripcion-estado">
+          Selecciona el nuevo estado del pedido.
+        </p>
 
-    <!-- GUARDAR -->
-    <button
-      type="button"
-      class="boton-guardar"
-      [disabled]="!formularioValido()"
-      (click)="guardar()">
+        <ion-item class="selector-estado">
+          <ion-label position="stacked">
+            Estado del pedido
+          </ion-label>
 
-      Guardar cambios
+          <ion-select
+            [(ngModel)]="estadoSeleccionado"
+            interface="action-sheet"
+            placeholder="Seleccionar estado">
 
-    </button>
+            <ion-select-option
+              *ngFor="let estado of estadosDisponibles"
+              [value]="estado">
 
-    <!-- CANCELAR -->
-    <button
-      type="button"
-      class="boton-cancelar"
-      (click)="volver()">
+              {{ estado }}
 
-      Cancelar y volver al menú
+            </ion-select-option>
 
-    </button>
+          </ion-select>
+        </ion-item>
 
-    <!-- NOTA FINAL -->
-    <p class="nota-final">
-      Nombre y categoría obligatorios;
-      precio mayor que 0, stock entero
-      igual o mayor que 0.
-      Los cambios no alteran precios
-      de pedidos ya confirmados.
-    </p>
+        <ion-button
+          expand="block"
+          class="boton-guardar"
+          [disabled]="guardando || estadoSeleccionado === pedido.estado"
+          (click)="guardarCambios()">
+
+          <ion-spinner
+            *ngIf="guardando"
+            name="crescent">
+          </ion-spinner>
+
+          <ion-icon
+            *ngIf="!guardando"
+            name="save-outline"
+            slot="start">
+          </ion-icon>
+
+          {{ guardando ? 'Guardando...' : 'Guardar cambios' }}
+
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
 
   </div>
 
