@@ -22,7 +22,10 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AKDAVPolicy", policy =>
     {
         policy
-            .WithOrigins("http://localhost:8100")
+            .SetIsOriginAllowed(origin =>
+                origin == "http://localhost:8100" ||
+                origin == "https://akdav-frontend.onrender.com"
+            )
             .AllowAnyHeader()
             .AllowAnyMethod();
     });

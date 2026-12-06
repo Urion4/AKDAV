@@ -1,4 +1,4 @@
-
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
@@ -32,7 +32,7 @@ export interface RegistroUsuario {
 })
 export class AuthService {
 
-  private apiUrl = 'http://localhost:5207/api/usuarios';
+ private apiUrl = `${environment.apiUrl}/api/usuarios`;
 
   constructor(private http: HttpClient) {}
 
@@ -64,7 +64,6 @@ export class AuthService {
 
   // REGISTRAR USUARIO
   registrar(datos: RegistroUsuario): Observable<any> {
-
     return this.http.post(
       `${this.apiUrl}/registro`,
       datos
