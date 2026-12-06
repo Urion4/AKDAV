@@ -59,8 +59,14 @@ builder.Services.AddScoped<IPasswordHasher<Usuario>,
 // CONFIGURACION JWT
 // ==========================================
 
-var jwtKey = builder.Configuration["Jwt:Key"]!;
+var jwtKey = builder.Configuration["Jwt:Key"];
 
+if (string.IsNullOrWhiteSpace(jwtKey))
+{
+    throw new InvalidOperationException(
+        "No se encontró la llave JWT."
+    );
+}
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme =
@@ -122,6 +128,8 @@ var app = builder.Build();
 // MIDDLEWARE
 // ==========================================
 
+app.UseHttpsRedirection();
+
 app.UseCors("AKDAVPolicy");
 
 app.UseAuthentication();
@@ -131,8 +139,6 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-
-app.UseHttpsRedirection();
 
 // ==========================================
 // CONSULTAR ROLES
