@@ -1,249 +1,232 @@
 
+<ion-header>
+  <ion-toolbar class="cart-toolbar">
+
+    <ion-buttons slot="start">
+      <ion-back-button
+        defaultHref="/home"
+        text="Volver">
+      </ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Mi carrito</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
 <ion-content [fullscreen]="true" class="cart-content">
 
   <div class="cart-container">
 
     <!-- ENCABEZADO -->
-    <div class="top-label">
-      <span>PEDIR / REVISAR CARRITO</span>
-      <span class="status-indicator">
-        <ion-icon name="shield-checkmark-outline"></ion-icon>
-        Pedido seguro
-      </span>
-    </div>
-
-    <!-- TITULO -->
-    <div class="page-heading">
-
+    <div class="cart-heading">
       <div>
-        <span class="eyebrow">AKDAV · TU PEDIDO</span>
         <h1>Mi carrito</h1>
-        <p>Revisa tus alimentos antes de confirmar.</p>
+        <p>Revisa tus productos antes de continuar.</p>
       </div>
 
-      <div class="cart-counter">
+      <div class="cart-heading-icon">
         <ion-icon name="cart-outline"></ion-icon>
-        <span>{{ cantidadProductos }}</span>
       </div>
+    </div>
+
+    <!-- CARRITO VACÍO -->
+    <div class="empty-cart" *ngIf="productos.length === 0">
+
+      <div class="empty-cart-icon">
+        <ion-icon name="cart-outline"></ion-icon>
+      </div>
+
+      <h2>Tu carrito está vacío</h2>
+
+      <p>
+        Todavía no has agregado ningún producto.
+        ¡Explora nuestro menú y encuentra algo delicioso!
+      </p>
+
+      <ion-button
+        expand="block"
+        class="primary-button"
+        (click)="volverInicio()">
+
+        <ion-icon name="restaurant-outline" slot="start"></ion-icon>
+        Explorar menú
+
+      </ion-button>
 
     </div>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <div class="cart-layout">
+    <!-- PRODUCTOS DEL CARRITO -->
+    <ng-container *ngIf="productos.length > 0">
 
-      <section class="products-section">
+      <div class="cart-products-heading">
 
-        <div class="section-heading">
-          <h2>Mis alimentos</h2>
+        <h2>Productos agregados</h2>
 
-          <button
-            class="clear-button"
-            *ngIf="productos.length > 0"
-            (click)="vaciarCarrito()">
+        <span>
+          {{ cantidadTotal }}
+          {{ cantidadTotal === 1 ? 'producto' : 'productos' }}
+        </span>
 
-            <ion-icon name="trash-outline"></ion-icon>
-            Vaciar carrito
+      </div>
 
-          </button>
-        </div>
+      <ion-card
+        class="cart-product-card"
+        *ngFor="let producto of productos">
 
-        <!-- PRODUCTOS -->
-        <div
-          class="product-card"
-          *ngFor="let producto of productos">
+        <ion-card-content>
 
-          <div class="product-image">
-            <img
-              [src]="producto.imagen"
-              [alt]="producto.nombre">
-          </div>
+          <div class="cart-product">
 
-          <div class="product-details">
+            <!-- ICONO DEL PRODUCTO -->
+            <div class="product-image">
+              {{ obtenerIconoCategoria(producto.categoria) }}
+            </div>
 
-            <div class="product-header">
+            <!-- INFORMACIÓN -->
+            <div class="product-information">
 
-              <div>
-                <h3>{{ producto.nombre }}</h3>
+              <span class="product-category">
+                {{ producto.categoria }}
+              </span>
 
-                <p class="unit-price">
-                  {{ producto.precio | currency:'MXN':'symbol':'1.2-2' }}
-                  por unidad
-                </p>
-              </div>
+              <h3>{{ producto.nombre }}</h3>
 
-              <button
-                class="delete-button"
-                (click)="eliminarProducto(producto.id)"
-                aria-label="Eliminar producto">
+              <p>{{ producto.cafeteria }}</p>
 
-                <ion-icon name="trash-outline"></ion-icon>
-
-              </button>
+              <strong class="product-price">
+                {{ producto.precio | currency:'MXN':'symbol':'1.2-2' }}
+              </strong>
 
             </div>
 
-            <div class="product-bottom">
+            <!-- ELIMINAR -->
+            <ion-button
+              fill="clear"
+              class="delete-button"
+              aria-label="Eliminar producto"
+              (click)="eliminarProducto(producto.productoID)">
 
-              <div class="quantity-control">
+              <ion-icon name="trash-outline"></ion-icon>
 
-                <button
-                  (click)="disminuir(producto)" 
-                  aria-label="Disminuir cantidad">
+            </ion-button>
 
-                  <ion-icon name="remove-outline"></ion-icon>
+          </div>
 
-                </button>
+          <!-- CANTIDAD Y SUBTOTAL -->
+          <div class="product-footer">
 
-                <span>{{ producto.cantidad }}</span>
+            <div class="quantity-control">
 
-                <button
-                  (click)="aumentar(producto)"
-                  aria-label="Aumentar cantidad">
+              <ion-button
+                fill="clear"
+                class="quantity-button"
+                [disabled]="producto.cantidad <= 1"
+                aria-label="Disminuir cantidad"
+                (click)="disminuirCantidad(producto)">
 
-                  <ion-icon name="add-outline"></ion-icon>
+                <ion-icon name="remove-outline"></ion-icon>
 
-                </button>
+              </ion-button>
 
-              </div>
+              <span class="quantity-number">
+                {{ producto.cantidad }}
+              </span>
 
-              <div class="product-total">
-                <small>Total del producto</small>
+              <ion-button
+                fill="clear"
+                class="quantity-button"
+                aria-label="Aumentar cantidad"
+                (click)="aumentarCantidad(producto)">
 
-                <strong>
-                  {{ producto.precio * producto.cantidad
-                    | currency:'MXN':'symbol':'1.2-2' }}
-                </strong>
-              </div>
+                <ion-icon name="add-outline"></ion-icon>
 
+              </ion-button>
+
+            </div>
+
+            <div class="product-subtotal">
+              <span>Subtotal</span>
+
+              <strong>
+                {{ producto.precio * producto.cantidad | currency:'MXN':'symbol':'1.2-2' }}
+              </strong>
             </div>
 
           </div>
 
-        </div>
+        </ion-card-content>
 
-        <!-- CARRITO VACIO -->
-        <div class="empty-cart" *ngIf="productos.length === 0">
+      </ion-card>
 
-          <div class="empty-icon">
-            <ion-icon name="basket-outline"></ion-icon>
-          </div>
+      <!-- VACIAR CARRITO -->
+      <div class="clear-cart-container">
 
-          <h2>¡Tu carrito está vacío!</h2>
+        <ion-button
+          fill="clear"
+          class="clear-cart-button"
+          (click)="vaciarCarrito()">
 
-          <p>
-            Todavía no has agregado alimentos.
-            Explora nuestro menú y selecciona tus favoritos.
-          </p>
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Vaciar carrito
 
-          <button (click)="agregarAlimento()">
-            Explorar alimentos
-            <ion-icon name="arrow-forward-outline"></ion-icon>
-          </button>
+        </ion-button>
 
-        </div>
-
-        <!-- AGREGAR ALIMENTOS -->
-        <button
-          class="add-food"
-          *ngIf="productos.length > 0"
-          (click)="agregarAlimento()">
-
-          <ion-icon name="add-circle-outline"></ion-icon>
-          Agregar más alimentos
-
-        </button>
-
-      </section>
+      </div>
 
       <!-- RESUMEN -->
-      <aside class="summary-card">
+      <ion-card class="summary-card">
 
-        <div class="summary-heading">
-          <h2>Resumen del pedido</h2>
-          <ion-icon name="receipt-outline"></ion-icon>
-        </div>
+        <ion-card-content>
 
-        <div class="summary-row">
-          <span>Productos</span>
-          <strong>{{ cantidadProductos }}</strong>
-        </div>
+          <h2>Resumen de compra</h2>
 
-        <div class="summary-row">
-          <span>Subtotal</span>
-
-          <strong>
-            {{ subtotal | currency:'MXN':'symbol':'1.2-2' }}
-          </strong>
-        </div>
-
-            <div class="cash-notice">
-              <ion-icon name="wallet-outline"></ion-icon>
-
-              <div>
-                <strong>Pago en efectivo</strong>
-                <p>
-                  Realiza tu pago en efectivo al recibir o recoger
-                  tu pedido.
-                </p>
-              </div>
-            </div>
-
-        <div class="summary-row">
-          <span>Cargo de servicio</span>
-
-          <strong>
-            {{ cargoServicio | currency:'MXN':'symbol':'1.2-2' }}
-          </strong>
-        </div>
-
-
-          <div class="summary-row payment-method">
-            <span>
-              <ion-icon name="cash-outline"></ion-icon>
-              Método de pago
-            </span>
-
-            <strong> Efectivo </strong>
+          <div class="summary-row">
+            <span>Productos</span>
+            <strong>{{ cantidadTotal }}</strong>
           </div>
 
-        <div class="summary-divider"></div>
+          <div class="summary-row">
+            <span>Subtotal</span>
 
-        <div class="summary-total">
-          <span>Total a pagar</span>
+            <strong>
+              {{ subtotal | currency:'MXN':'symbol':'1.2-2' }}
+            </strong>
+          </div>
 
-          <strong>
-            {{ total | currency:'MXN':'symbol':'1.2-2' }}
-          </strong>
-        </div>
+          <div class="summary-divider"></div>
 
-        <div class="price-notice">
-          <ion-icon name="information-circle-outline"></ion-icon>
-          <span>El total se actualiza automáticamente al modificar tu pedido.</span>
-        </div>
+          <div class="summary-total">
+            <span>Total</span>
 
-        <button
-          class="checkout-button"
-          [disabled]="productos.length === 0"
-          (click)="confirmarPedido()">
+            <strong>
+              {{ subtotal | currency:'MXN':'symbol':'1.2-2' }}
+            </strong>
+          </div>
 
-          Confirmar pedido
-          <ion-icon name="arrow-forward-outline"></ion-icon>
+          <p class="summary-note">
+            El total corresponde a los productos agregados.
+          </p>
 
-        </button>
+          <ion-button
+            expand="block"
+            class="continue-button"
+            (click)="continuarPedido()">
 
-        <div class="secure-message">
-          <ion-icon name="lock-closed-outline"></ion-icon>
-          Revisa tu pedido antes de enviarlo
-        </div>
+            Continuar con el pedido
 
-      </aside>
+            <ion-icon
+              name="arrow-forward-outline"
+              slot="end">
+            </ion-icon>
 
-    </div>
+          </ion-button>
 
-    <!-- PIE -->
-    <footer class="cart-footer">
-      AKDAV · Aplicación de Kiosko, Desayunos y Alimentos Varios
-    </footer>
+        </ion-card-content>
+
+      </ion-card>
+
+    </ng-container>
 
   </div>
 
