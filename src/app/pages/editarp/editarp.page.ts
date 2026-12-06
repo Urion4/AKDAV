@@ -1,202 +1,224 @@
-
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 
 import {
-  ToastController
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardTitle,
+  IonSelect,
+  IonSelectOption,
+  IonItem,
+  IonLabel,
+  IonIcon,
+  IonSpinner,
+  ToastController,
+  IonBadge
 } from '@ionic/angular';
 
-import { Router } from '@angular/router';
-
 import { addIcons } from 'ionicons';
-
 import {
   arrowBackOutline,
-  cartOutline,
-  alertCircleOutline,
-  restaurantOutline,
-  cubeOutline,
-  createOutline,
   saveOutline,
-  closeOutline,
-  informationCircleOutline
+  receiptOutline
 } from 'ionicons/icons';
+
+import {
+  AdminPedidosService,
+  PedidoAdmin
+} from '../../Services/admin-pedidos.service';
 
 @Component({
   selector: 'app-editarp',
   templateUrl: './editarp.page.html',
   styleUrls: ['./editarp.page.scss'],
-
   standalone: true,
-
   imports: [
     CommonModule,
-    FormsModule
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    IonButton,
+    IonCard,
+    IonCardContent,
+    IonCardHeader,
+    IonCardTitle,
+    IonSelect,
+    IonSelectOption,
+    IonItem,
+    IonLabel,
+    IonIcon,
+    IonSpinner,
+    FormsModule,
+    IonBadge
   ]
 })
+export class EditarpPage implements OnInit {
 
-export class EditarpPage {
+  pedidoID: number | null = null;
 
-  // =================================
-  // DATOS DEL PRODUCTO
-  // =================================
+  pedido: PedidoAdmin | null = null;
 
-  nombre: string = 'Hamburguesa clásica';
+  estadoSeleccionado = '';
 
-  precio: number = 45;
+  estadosDisponibles = [
+    'Pendiente',
+    'Aceptado',
+    'En preparación',
+    'Listo para recoger'
+  ];
 
-  categoria: string = 'Comida';
-
-  descripcion: string =
-    'Carne, queso, lechuga y tomate. Preparada al momento para tu descanso.';
-
-  stock: number = -2;
-
-  noDisponible: boolean = true;
-
+  cargando = false;
+  guardando = false;
+  error = '';
 
   constructor(
+    private route: ActivatedRoute,
     private router: Router,
-    private toastController: ToastController
+    private adminPedidosService: AdminPedidosService,
+    private toastController: ToastController,
+    private cdr: ChangeDetectorRef
   ) {
-
     addIcons({
       arrowBackOutline,
-      cartOutline,
-      alertCircleOutline,
-      restaurantOutline,
-      cubeOutline,
-      createOutline,
       saveOutline,
-      closeOutline,
-      informationCircleOutline
+      receiptOutline
     });
-
   }
 
+  ngOnInit() {
+    this.route.queryParams.subscribe(params => {
 
+      const id = Number(params['pedidoID']);
 
-  formularioValido(): boolean {
+      if (!id || !Number.isInteger(id)) {
+        this.error = 'No se recibió un número de pedido válido.';
+        return;
+      }
 
-    const nombreValido =
-      typeof this.nombre === 'string' &&
-      this.nombre.trim().length > 0;
-
-    const precioValido =
-      Number.isFinite(Number(this.precio)) &&
-      Number(this.precio) > 0;
-
-    const categoriaValida =
-      typeof this.categoria === 'string' &&
-      this.categoria.trim().length > 0;
-
-    const stockValido =
-      this.stock !== null &&
-      this.stock !== undefined &&
-      this.stock !== '' as any &&
-      Number.isFinite(Number(this.stock)) &&
-      Number.isInteger(Number(this.stock)) &&
-      Number(this.stock) >= 0;
-
-    return (
-      nombreValido &&
-      precioValido &&
-      categoriaValida &&
-      stockValido
-    );
-
+      this.pedidoID = id;
+      this.cargarPedido();
+    });
   }
 
+  // CONSULTAR INFORMACIÓN DEL PEDIDO
+  cargarPedido() {
 
-  
-  async guardar(): Promise<void> {
-
-    // Comprobar que los datos sean correctos
-
-    if (!this.formularioValido()) {
-
-      await this.mostrarMensaje(
-        'Revisa los datos. Verifica el precio y el stock.',
-        'warning'
-      );
-
+    if (this.pedidoID === null) {
       return;
     }
 
+    this.cargando = true;
+    this.error = '';
 
-    // Crear objeto actualizado
+    this.adminPedidosService.obtenerPedido(this.pedidoID)
+      .subscribe({
 
-    const productoActualizado = {
+        next: (respuesta) => {
+  console.log('Pedido recibido:', respuesta);
 
-      nombre: this.nombre.trim(),
+  this.pedido = respuesta;
+  this.estadoSeleccionado = respuesta.estado;
+  this.cargando = false;
 
-      precio: Number(this.precio),
+  this.cdr.detectChanges();
+},
 
-      categoria: this.categoria,
+        error: (error) => {
+  console.error('Error al consultar pedido:', error);
 
-      descripcion: this.descripcion.trim(),
+  this.error = error.error?.mensaje ||
+    'No fue posible cargar la información del pedido.';
 
-      stock: Number(this.stock),
+  this.cargando = false;
 
-      disponible:
-        !this.noDisponible && Number(this.stock) > 0
+  this.cdr.detectChanges();
+}
 
-    };
+      });
+  }
 
+  // GUARDAR CAMBIO DE ESTADO
+  guardarCambios() {
 
-    // Mostrar información en consola
+    if (this.pedidoID === null || !this.estadoSeleccionado) {
+      this.mostrarMensaje('Selecciona un estado válido.');
+      return;
+    }
 
-    console.log(
-      'Producto actualizado:',
-      productoActualizado
-    );
+    if (!this.pedido || this.estadoSeleccionado === this.pedido.estado) {
+      this.mostrarMensaje('No hay cambios para guardar.');
+      return;
+    }
 
+    this.guardando = true;
 
-    // Confirmar actualización
+    this.adminPedidosService.actualizarEstado(
+      this.pedidoID,
+      this.estadoSeleccionado
+    ).subscribe({
 
-    await this.mostrarMensaje(
-      'Cambios validados correctamente',
-      'success'
-    );
+      next: (respuesta) => {
+
+        if (this.pedido) {
+          this.pedido.estado = respuesta.estado;
+        }
+
+        this.estadoSeleccionado = respuesta.estado;
+        this.guardando = false;
+
+        this.mostrarMensaje('Estado actualizado correctamente.');
+
+      },
+
+      error: (error) => {
+
+        console.error('Error al actualizar estado:', error);
+
+        this.guardando = false;
+
+        this.mostrarMensaje(
+          error.error?.mensaje ||
+          'No se pudo actualizar el estado del pedido.'
+        );
+
+      }
+
+    });
+  }
+
+  // FORMATEAR FECHA
+  formatearFecha(fecha: string): string {
+
+    return new Date(fecha).toLocaleString('es-MX', {
+      dateStyle: 'short',
+      timeStyle: 'short'
+    });
 
   }
 
-
-  async mostrarMensaje(
-    mensaje: string,
-    color: 'success' | 'warning' | 'danger'
-  ): Promise<void> {
+  // MOSTRAR MENSAJES
+  async mostrarMensaje(mensaje: string) {
 
     const toast = await this.toastController.create({
-
       message: mensaje,
-
       duration: 2500,
-
-      position: 'bottom',
-
-      color: color,
-
-      buttons: [
-        {
-          text: 'OK',
-          role: 'cancel'
-        }
-      ]
-
+      position: 'bottom'
     });
 
     await toast.present();
-
   }
 
-
-  volver(): void {
-
-    this.router.navigate(['/menu']);
-
+  regresar() {
+    this.router.navigate(['/admin-pedidos']);
   }
 
 }
-

@@ -1,70 +1,159 @@
 
-
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  IonContent,
-  IonIcon,
-  ToastController
-} from '@ionic/angular';
-
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { addIcons } from 'ionicons';
 import {
-  arrowBackOutline,
+  IonContent,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonButtons,
+  IonBackButton,
+  IonButton,
+  IonIcon,
+  IonCard,
+  IonCardContent,
+  IonSpinner
+} from '@ionic/angular';
+import {
   cartOutline,
-  alertCircleOutline
+  flashOutline,
+  restaurantOutline
 } from 'ionicons/icons';
+
+import {
+  Producto,
+  ProductoService
+} from '../../Services/producto.service';
+
+import { CarritoService } from '../../Services/carrito.service';
+
+addIcons({
+  cartOutline,
+  flashOutline,
+  restaurantOutline
+});
 
 @Component({
   selector: 'app-detalles',
+  standalone: true,
   templateUrl: './detalles.page.html',
   styleUrls: ['./detalles.page.scss'],
-  standalone: true,
   imports: [
-    CommonModule,
-    IonContent,
-    IonIcon
-  ]
+  CommonModule,
+  IonContent,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonButtons,
+  IonBackButton,
+  IonButton,
+  IonIcon,
+  IonCard,
+  IonCardContent,
+  IonSpinner
+]
 })
-export class DetallesPage {
+export class DetallesPage implements OnInit {
 
-  cantidad: number = 1;
+  producto: Producto | null = null;
+  cargando = true;
+  error = false;
+  mensajeCarrito = '';
 
   constructor(
+    private route: ActivatedRoute,
     private router: Router,
-    private toastController: ToastController
-  ) {
-    addIcons({
-      arrowBackOutline,
-      cartOutline,
-      alertCircleOutline
+    private productoService: ProductoService,
+    private carritoService: CarritoService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit() {
+    const id = Number(
+      this.route.snapshot.queryParamMap.get('productoId')
+    );
+
+    if (!id || isNaN(id)) {
+      this.cargando = false;
+      this.error = true;
+      return;
+    }
+
+    this.cargarProducto(id);
+  }
+
+  cargarProducto(id: number) {
+    this.cargando = true;
+    this.error = false;
+
+    this.productoService.obtenerProductos().subscribe({
+      next: (productos) => {
+        this.producto = productos.find(
+          p => Number(p.productoID) === id
+        ) ?? null;
+
+        this.error = !this.producto;
+        this.cargando = false;
+
+        this.cdr.detectChanges();
+      },
+
+      error: (error) => {
+        console.error('Error al consultar productos:', error);
+
+        this.error = true;
+        this.cargando = false;
+
+        this.cdr.detectChanges();
+      }
     });
   }
 
-  sumar() {
-    this.cantidad++;
-  }
+  obtenerIcono(): string {
+    if (!this.producto) {
+      return '🍽️';
+    }
 
-  restar() {
-    if (this.cantidad > 1) {
-      this.cantidad--;
+    switch (this.producto.categoria.toLowerCase()) {
+      case 'desayunos':
+        return '🍳';
+      case 'comidas':
+        return '🍔';
+      case 'bebidas':
+        return '🥤';
+      case 'snacks':
+        return '🍟';
+      case 'postres':
+        return '🍰';
+      default:
+        return '🍽️';
     }
   }
 
-  async agregar(producto: string) {
-    const toast = await this.toastController.create({
-      message: producto + ' agregado al carrito',
-      duration: 2000,
-      position: 'bottom',
-      color: 'success'
-    });
+  agregarAlCarrito() {
+    if (!this.producto || !this.producto.disponible) {
+      return;
+    }
 
-    await toast.present();
+    this.carritoService.agregarProducto(this.producto);
+
+    this.mensajeCarrito =
+      '¡Producto agregado correctamente al carrito!';
   }
 
-  volver() {
-    this.router.navigate(['/menu']);
+  comprarAhora() {
+    if (!this.producto || !this.producto.disponible) {
+      return;
+    }
+
+    this.carritoService.agregarProducto(this.producto);
+
+    this.router.navigateByUrl('/carrito');
   }
 
+  volverInicio() {
+    this.router.navigateByUrl('/home');
+  }
 }
