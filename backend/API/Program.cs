@@ -211,8 +211,6 @@ app.MapGet("/api/productos", async (AKDAVDB db) =>
 // PROBAR CONEXION CON SQL SERVER
 // ==========================================
 
-
-
 app.MapGet("/api/health/database", async (AKDAVDB db) =>
 {
     try
@@ -564,7 +562,10 @@ app.MapPost("/api/pedidos", async (
         UsuarioID = usuarioID,
         CafeteriaID = cafeterias[0],
         EstadoPedidoID = estadoPendiente.EstadoPedidoID,
-        FechaPedido = DateTime.UtcNow,
+        FechaPedido = DateTime.SpecifyKind(
+    DateTime.UtcNow,
+    DateTimeKind.Unspecified
+    ),
         Total = total
     };
 
