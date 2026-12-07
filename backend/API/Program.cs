@@ -19,17 +19,21 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AKDAVPolicy", policy =>
+        options.AddPolicy("AKDAVPolicy", policy =>
     {
         policy
             .SetIsOriginAllowed(origin =>
                 origin == "http://localhost:8100" ||
-                origin == "https://akdav-frontend.onrender.com"
+                origin == "https://akdav-frontend.onrender.com" ||
+                origin == "https://localhost" ||
+                origin == "http://localhost" ||
+                origin == "capacitor://localhost"
             )
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
 });
+
 
 
 // ==========================================
