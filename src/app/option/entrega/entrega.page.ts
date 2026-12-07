@@ -44,21 +44,12 @@ export class EntregaPage implements OnInit {
     private router: Router
   ) {}
 
-  ngOnInit() {
+ngOnInit() {
+  this.pedido = history.state?.pedido || null;
 
-    // Recuperar los datos enviados desde Tu pedido.
-    const navegacion = this.router.getCurrentNavigation();
-
-    this.pedido =
-      navegacion?.extras.state?.['pedido'] ||
-      history.state?.pedido ||
-      null;
-
-    // Si no existen datos del pedido, regresar a Mis pedidos.
-    if (!this.pedido) {
-      this.router.navigate(['/mis-pedidos']);
-    }
-
+  if (!this.pedido) {
+    this.router.navigate(['/mis-pedidos']);
+   }
   }
 
   get folio(): string {
