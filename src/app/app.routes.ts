@@ -49,6 +49,10 @@ export const routes: Routes = [
     path: 'cocina',
     loadComponent: () => import('./pages/cocina/cocina.page').then( m => m.CocinaPage)
   },
+  {
+    path: 'admin-pedidos',
+    loadComponent: () => import('./option/admin-pedidos/admin-pedidos.page').then( m => m.AdminPedidosPage)
+  },
 
 
 ];

@@ -1,0 +1,169 @@
+
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title>Administrar pedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="admin-content">
+
+  <div class="encabezado">
+    <div class="icono-encabezado">
+      <ion-icon name="restaurant-outline"></ion-icon>
+    </div>
+
+    <div>
+      <h1>Pedidos de cafetería</h1>
+      <p>Consulta y administra los pedidos recibidos.</p>
+    </div>
+  </div>
+
+  <div class="resumen">
+    <div class="resumen-info">
+      <span>Total de pedidos</span>
+      <strong>{{ pedidos.length }}</strong>
+    </div>
+
+    <div class="resumen-info">
+      <span>Por entregar</span>
+      <strong>
+        {{ pedidosPorEntregar }}
+      </strong>
+    </div>
+  </div>
+
+  <ion-refresher slot="fixed" (ionRefresh)="actualizar($event)">
+    <ion-refresher-content
+      pullingText="Desliza para actualizar"
+      refreshingSpinner="crescent">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <div class="estado-carga" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando pedidos...</p>
+  </div>
+
+  <div class="mensaje-error" *ngIf="error && !cargando">
+    <p>{{ error }}</p>
+    <ion-button fill="outline" (click)="cargarPedidos()">
+      Reintentar
+    </ion-button>
+  </div>
+
+  <div class="sin-pedidos" *ngIf="!cargando && !error && pedidos.length === 0">
+    <ion-icon name="receipt-outline"></ion-icon>
+    <h2>No hay pedidos todavía</h2>
+    <p>Cuando los clientes realicen pedidos, aparecerán aquí.</p>
+
+    <ion-button fill="outline" (click)="cargarPedidos()">
+      <ion-icon name="refresh-outline" slot="start"></ion-icon>
+      Actualizar
+    </ion-button>
+  </div>
+
+  <div class="lista-pedidos" *ngIf="!cargando && pedidos.length > 0">
+
+    <ion-card class="pedido-card" *ngFor="let pedido of pedidos">
+
+      <ion-card-header>
+        <div class="pedido-cabecera">
+
+          <div>
+            <ion-card-title>
+              Pedido #{{ pedido.pedidoID }}
+            </ion-card-title>
+
+            <p class="fecha">
+              <ion-icon name="time-outline"></ion-icon>
+              {{ formatearFecha(pedido.fechaPedido) }}
+            </p>
+          </div>
+
+          <ion-badge
+            [color]="pedido.estado === 'Entregado' ? 'success' :
+                     pedido.estado === 'Listo para recoger' ? 'warning' :
+                     pedido.estado === 'Cancelado' ? 'danger' : 'medium'">
+            {{ pedido.estado }}
+          </ion-badge>
+
+        </div>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <h3>Productos solicitados</h3>
+
+        <div class="producto"
+             *ngFor="let producto of pedido.productos">
+
+          <div class="producto-info">
+            <strong>{{ producto.nombre }}</strong>
+            <span>Cantidad: {{ producto.cantidad }}</span>
+          </div>
+
+          <span class="producto-precio">
+            {{ producto.subtotal | currency:'MXN':'symbol':'1.2-2' }}
+          </span>
+
+        </div>
+
+        <div class="total-pedido">
+          <span>Total del pedido</span>
+          <strong>
+            {{ pedido.total | currency:'MXN':'symbol':'1.2-2' }}
+          </strong>
+        </div>
+
+<!-- BOTÓN EDITAR PEDIDO -->
+<ion-button
+  *ngIf="pedido.estado !== 'Entregado' && pedido.estado !== 'Cancelado'"
+  expand="block"
+  fill="outline"
+  class="boton-editar"
+  (click)="editarPedido(pedido)">
+
+  <ion-icon
+    name="create-outline"
+    slot="start">
+  </ion-icon>
+
+  Editar pedido
+
+</ion-button>
+
+        <ion-button
+          *ngIf="pedido.estado === 'Listo para recoger'"
+          expand="block"
+          class="boton-entregar"
+          [disabled]="pedidoActualizando === pedido.pedidoID"
+          (click)="confirmarEntrega(pedido)">
+
+          <ion-spinner
+            *ngIf="pedidoActualizando === pedido.pedidoID"
+            name="crescent">
+          </ion-spinner>
+
+          <ion-icon
+            *ngIf="pedidoActualizando !== pedido.pedidoID"
+            name="checkmark-circle-outline"
+            slot="start">
+          </ion-icon>
+
+          {{ pedidoActualizando === pedido.pedidoID
+              ? 'Actualizando...'
+              : 'Marcar como entregado' }}
+
+        </ion-button>
+
+        <div class="entregado-info" *ngIf="pedido.estado === 'Entregado'">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+          Pedido entregado
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>

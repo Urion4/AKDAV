@@ -62,16 +62,19 @@
 
         </ion-button>
       </ion-item>
-
+       <div class="error-message" *ngIf="mensajeError">
+               {{ mensajeError }}
+              </div>
       <!-- BOTÓN INICIAR SESIÓN -->
-      <ion-button
-        expand="block"
-        class="login-button"
-        (click)="iniciarSesion()">
+     <ion-button
+  expand="block"
+  class="login-button"
+  (click)="iniciarSesion()"
+  [disabled]="cargando">
 
-        Iniciar sesión
+  {{ cargando ? 'Iniciando sesión...' : 'Iniciar sesión' }}
 
-      </ion-button>
+</ion-button>
 
       <!-- REGISTRO -->
       <div class="register-container">
