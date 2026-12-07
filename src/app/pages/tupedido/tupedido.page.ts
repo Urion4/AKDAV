@@ -70,55 +70,57 @@ export class TupedidoPage implements OnInit {
     );
   }
 
-  confirmarPedido() {
-    if (this.procesando || this.pedidoConfirmado) {
-      return;
-    }
-
-    if (this.productos.length === 0) {
-      this.mensajeError = 'No hay productos en tu carrito.';
-      return;
-    }
-
-    this.procesando = true;
-    this.mensajeError = '';
-
-    const productosEnviar = this.productos.map(producto => ({
-      productoID: producto.productoID,
-      cantidad: producto.cantidad
-    }));
-
-    this.pedidoService.crearPedido(productosEnviar).subscribe({
-
-      next: (respuesta) => {
-
-        // Vaciar el carrito después de registrar correctamente el pedido.
-        this.carritoService.vaciarCarrito();
-
-        this.procesando = false;
-
-        // Enviar los datos del pedido a la página Entrega.
-        this.router.navigate(['/entrega'], {
-          state: {
-            pedido: respuesta
-          }
-        });
-
-      },
-
-      error: (error: any) => {
-
-        this.procesando = false;
-
-        this.mensajeError =
-          error.error?.mensaje ||
-          error.message ||
-          'No fue posible registrar tu pedido. Intenta nuevamente.';
-
-      }
-
-    });
+  
+confirmarPedido() {
+  if (this.procesando || this.pedidoConfirmado) {
+    return;
   }
+
+  if (this.productos.length === 0) {
+    this.mensajeError = 'No hay productos en tu carrito.';
+    return;
+  }
+
+  this.procesando = true;
+  this.mensajeError = '';
+
+  const productosEnviar = this.productos.map(producto => ({
+    productoID: producto.productoID,
+    cantidad: producto.cantidad
+  }));
+
+  console.log('Enviando pedido:', productosEnviar);
+
+  this.pedidoService.crearPedido(productosEnviar).subscribe({
+    next: (respuesta) => {
+      console.log('Respuesta del servidor:', respuesta);
+
+      this.carritoService.vaciarCarrito();
+      this.procesando = false;
+
+      this.router.navigate(['/entrega'], {
+        state: {
+          pedido: respuesta
+        }
+      });
+    },
+
+    error: (error: any) => {
+      console.error('ERROR AL REGISTRAR PEDIDO:', error);
+      console.error('Estado HTTP:', error.status);
+      console.error('Respuesta del servidor:', error.error);
+
+      this.procesando = false;
+
+      this.mensajeError =
+        error.error?.mensaje ||
+        error.error?.title ||
+        error.message ||
+        'No fue posible registrar tu pedido. Intenta nuevamente.';
+    }
+  });
+}
+
 
   async abrirMenu() {
     const alerta = await this.alertController.create({
